@@ -7,13 +7,20 @@
 - `index.html` — 앱 본체 (단일 파일, 외부 빌드 없음)
 - `manifest.json` — 아이폰 홈 화면 앱(standalone) 설정
 - `sync-config.js` — 팀 공유(Firebase Firestore) 스위치
-- `assets/icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png` — FC Siren 앱 아이콘 (스타벅스 딥그린 `#006241` + 골드 링 + 파도·축구공 크레스트, 안전 여백 포함)
+- `assets/crest.png` — 확정 FC Siren 엠블럼(투명 원형, 헤더 로고용 256×256)
+- `assets/icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png` — 확정 엠블럼 기반 앱 아이콘 (딥그린 `#006241` 풀블리드 + 밝은 골드 `FC SIREN`)
 - `assets/team-photo-01.jpg` — 실제 FC Siren 단체 사진 1장
 - `README.md`
 
+## 기본 멤버 · 임원진 (실제)
+- 회장 `김현진(톰)` · 명예회장 `이동욱(유케이)` · 총무 `박수형(리암)`, `안우상(구 윌리엄)` — 멤버 탭에 역할 배지로 표시, 홈 하단에 한 줄 임원진 바
+- 나머지 12명은 가상 샘플 멤버(`샘플` 배지) — 설정의 **샘플 지우기**로 정리 가능
+- 실제 단체 사진(`team-photo-01.jpg`)의 기본 `올린 사람`: `안우상(구 윌리엄)`
+
 ## 브라우저에서 열면 바로 되는 것
 - 링크를 연 사람은 **로그인 없이 바로 읽기** (홈·앨범·기록·멤버).
-- 참석 체크·기록 추가·사진 올리기·멤버 추가·삭제 같은 **첫 글쓰기에서 `이름 + 4자리 PIN`** 확인.
+- 참석 체크·기록 추가·사진 올리기·멤버 추가·삭제 같은 **첫 글쓰기에서 `이름(닉네임) + 4자리 PIN`** 확인.
+  - 이름은 `안우상(구 윌리엄)`처럼 **스타벅스 이름(닉네임) 형식 필수** (괄호 안 닉네임이 비면 안내 문구로 막힘, 괄호 안 공백은 허용).
   - 처음 쓰는 이름이면 그 PIN으로 자동 가입.
   - PIN은 `salt + SHA-256` 해시로만 저장 (평문 저장 안 함).
   - 로그인(이름)은 이 기기에 기억되어 다음부터 바로 쓰기 가능.
@@ -21,7 +28,7 @@
 - 설정에서 **샘플 지우기** 1클릭 → 샘플 모임·멤버만 제거(실제 단체 사진과 직접 올린 기록은 유지).
 
 ## 데이터 저장 구조
-- 로컬: `localStorage` (`fcSiren.v3`, 세션 `fcSiren.session.v1`) — 오프라인/연결 실패 시 폴백.
+- 로컬: `localStorage` (`fcSiren.v4`, 세션 `fcSiren.session.v1`) — 오프라인/연결 실패 시 폴백. 이전 `fcSiren.v3`·`fcSiren.v2` 데이터는 자동 이전되며, 예전 `우상`·`안우상(윌리엄)` 표기는 `안우상(구 윌리엄)`으로 정리됨.
 - 공유(Firebase Firestore, 기존 `our-kickers-2027-c7e88` 프로젝트의 **분리된 컬렉션**만 사용):
   - `fcSirenData/main` — 모임·멤버·참석(RSVP)·사진 메타데이터·계정 해시·설정. 사진 base64는 넣지 않음.
   - `fcSirenPhotos/{photoId}` — 사진 1장씩 `{id, src, date, desc, uploader, createdAt}`.

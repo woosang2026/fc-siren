@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F4EE">
 <title>FC Siren · 추억 다이어리</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -70,7 +70,7 @@ svg{flex:none}
 
 /* ---------- Home ---------- */
 .brand{display:flex;align-items:center;gap:10px;padding:6px 2px 16px}
-.brand .crest{width:42px;height:42px;filter:drop-shadow(0 4px 8px rgba(30,57,50,.2))}
+.brand .crest{width:42px;height:42px;display:block;border-radius:50%;object-fit:cover;filter:drop-shadow(0 4px 8px rgba(30,57,50,.2))}
 .brand h1{font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1.1}
 .brand h1 em{font-style:italic;font-family:Georgia,"Noto Serif CJK KR",serif;font-weight:700;letter-spacing:-0.02em;color:var(--green)}
 .brand p{font-size:11.5px;color:var(--sub);margin-top:3px;letter-spacing:.01em}
@@ -84,6 +84,11 @@ svg{flex:none}
 .me-btn .me-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
 .sample-badge{display:inline-block;font-size:9.5px;font-weight:800;color:#8A6A2C;background:var(--gold-soft);
   padding:2px 6px;border-radius:999px;margin-left:6px;vertical-align:2px;letter-spacing:0}
+.mem-name .sample-badge{margin-left:0;vertical-align:0}
+/* ---------- Home: 임원진 한 줄 ---------- */
+.exec-bar{font-size:10.5px;font-weight:600;color:#9AA39E;line-height:1.8;letter-spacing:-.01em;
+  padding:2px 2px 12px;text-align:center;word-break:keep-all}
+.exec-bar .exec-item{display:inline-block;white-space:nowrap}
 
 .hero{
   position:relative;border-radius:28px;padding:19px 20px 18px;overflow:hidden;
@@ -261,6 +266,7 @@ svg{flex:none}
 .mem-info{flex:1;min-width:0}
 .mem-name{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge-gold{font-size:10px;font-weight:800;color:#8A6A2C;background:var(--gold-soft);border-radius:999px;padding:2px 7px;letter-spacing:.01em;flex:none}
+.badge-role{font-size:10px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 7px;letter-spacing:.01em;flex:none}
 .mem-sub{font-size:11.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mem-rate{text-align:right;flex:none}
 .mem-rate strong{display:block;font-size:16px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -511,13 +517,13 @@ input[type=date].inp{display:block;line-height:45px;min-height:48px}
           </div>
           <div class="field">
             <label for="pUploader">올린 사람 <em>*</em></label>
-            <input id="pUploader" class="inp" type="text" placeholder="예: 우상" maxlength="12" autocomplete="off" list="memberNames">
+            <input id="pUploader" class="inp" type="text" placeholder="예: 안우상(구 윌리엄)" maxlength="24" autocomplete="off" list="memberNames">
             <datalist id="memberNames"></datalist>
           </div>
           <div class="field">
             <div class="f-label"><span>함께한 사람 <em>*</em></span><span class="count" id="pWithCount">0명</span></div>
             <div class="chips" id="pChips"></div>
-            <input id="pGuests" class="inp" style="margin-top:8px" type="text" placeholder="예: 민수, 지훈, 영호 (위에서 눌러도 돼요)" maxlength="60" autocomplete="off" aria-label="함께한 사람 직접 입력">
+            <input id="pGuests" class="inp" style="margin-top:8px" type="text" placeholder="예: 김현진(톰), 박수형(리암) (위에서 눌러도 돼요)" maxlength="120" autocomplete="off" aria-label="함께한 사람 직접 입력">
             <p class="hint" id="pHint"></p>
           </div>
           <p class="form-err" id="pErr"></p>
@@ -566,10 +572,11 @@ input[type=date].inp{display:block;line-height:45px;min-height:48px}
           <button class="sheet-close" data-action="close-login" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="sheet-body">
-          <p class="login-lead">이름과 <b>4자리 PIN</b>만 넣으면 돼요.<br>처음 쓰는 이름이면 이 PIN으로 바로 가입됩니다.</p>
+          <p class="login-lead"><b>이름(닉네임)</b>과 <b>4자리 PIN</b>만 넣으면 돼요.<br>처음 쓰는 이름이면 이 PIN으로 바로 가입됩니다.</p>
           <div class="field">
-            <label for="lName">이름</label>
-            <input id="lName" class="inp" type="text" placeholder="예) 우상" maxlength="12" autocomplete="off">
+            <label for="lName">이름(닉네임) <em>*</em></label>
+            <input id="lName" class="inp" type="text" placeholder="예: 안우상(구 윌리엄)" maxlength="24" autocomplete="off">
+            <p class="hint">스타벅스 이름(닉네임) 형식으로 입력해 주세요.</p>
           </div>
           <div class="field">
             <label for="lPin">4자리 PIN</label>
@@ -616,8 +623,9 @@ input[type=date].inp{display:block;line-height:45px;min-height:48px}
    기본 상수 & 유틸
 ============================================================ */
 var APP_VERSION = '1.0.0';
-var STATE_VERSION = 3;
-var KEY = 'fcSiren.v3';
+var STATE_VERSION = 4;
+var KEY = 'fcSiren.v4';
+var OLD_KEY_V3 = 'fcSiren.v3';
 var OLD_KEY_V2 = 'fcSiren.v2';
 var SESSION_KEY = 'fcSiren.session.v1';
 var WEEK = ['일','월','화','수','목','금','토'];
@@ -625,6 +633,22 @@ var POS = {GK:'골키퍼', DF:'수비', MF:'미드필더', FW:'공격수'};
 var POS_ORDER = ['GK','DF','MF','FW'];
 var TEAM_PHOTO = 'assets/team-photo-01.jpg';
 var TEAM_PHOTO_DESC = '실내 풋살장 단체 한 컷 — FC Siren 화이팅!';
+
+/* ---------- FC Siren 임원진 / 실제 멤버 ---------- */
+var TEAM_UPLOADER = '안우상(구 윌리엄)';
+var LEGACY_UPLOADER = '우상';
+var LEGACY_UPLOADER_V2 = '안우상(윌리엄)';
+var REAL_MEMBERS = [
+  {id:'mem-r1', name:'김현진(톰)', number:14, position:'MF', role:'회장'},
+  {id:'mem-r2', name:'이동욱(유케이)', number:15, position:'DF', role:'명예회장'},
+  {id:'mem-r3', name:'박수형(리암)', number:16, position:'MF', role:'총무'},
+  {id:'mem-r4', name:'안우상(구 윌리엄)', number:17, position:'MF', role:'총무'}
+];
+var EXEC_BAR_ITEMS = [
+  ['회장', '김현진(톰)'],
+  ['명예회장', '이동욱(유케이)'],
+  ['총무', '박수형(리암), 안우상(구 윌리엄)']
+];
 
 /* ============================================================
    Firebase 설정
@@ -709,6 +733,8 @@ function seed(){
     {id:'mem11', name:'백승민', number:3,  position:'DF'},
     {id:'mem12', name:'오세진', number:13, position:'GK'}
   ];
+  // 샘플 멤버 12명은 뒤에서 sample:true 로 표시한다
+  var SAMPLE_COUNT = members.length;
 
   // 모임 0(최근) ~ 4(가장 오래된) 순
   var matrix = [
@@ -754,8 +780,13 @@ function seed(){
   });
 
   // 샘플 표시 (샘플 지우기 대상) — 실제 단체 사진은 asset으로 표시해 남긴다
-  members.forEach(function(m){ m.sample = true; });
+  members.slice(0, SAMPLE_COUNT).forEach(function(m){ m.sample = true; });
   meetings.forEach(function(m){ m.sample = true; });
+
+  // 실제 임원진 4명 (샘플 아님 — 샘플 지우기 후에도 남는다)
+  REAL_MEMBERS.forEach(function(rm){
+    members.push({id:rm.id, name:rm.name, number:rm.number, position:rm.position, role:rm.role});
+  });
 
   // 실제 단체 사진 1장만 앨범에 (최근 모임 날짜와 연결, 8명 참석)
   var photos = [{
@@ -765,7 +796,7 @@ function seed(){
     date: dates[0],
     place: '야탑 실내 풋살장',
     desc: TEAM_PHOTO_DESC,
-    uploader: '우상',
+    uploader: '안우상(구 윌리엄)',
     memberIds: [],
     guestNames: '',
     baseCount: 8,
@@ -776,6 +807,26 @@ function seed(){
     accounts:{}, settings:{inviteCode: DEFAULT_INVITE_CODE}, updatedAt:'', updatedBy:''};
 }
 
+/* 예전 표기(우상 / 안우상(윌리엄)) → 안우상(구 윌리엄)으로 정리 */
+function isLegacyUploader(u){
+  return u === LEGACY_UPLOADER || u === '안우상' || u === LEGACY_UPLOADER_V2;
+}
+function fixLegacyUploaders(d){
+  if(!d || !Array.isArray(d.photos)) return d;
+  d.photos.forEach(function(p){
+    if(!p) return;
+    if(isLegacyUploader(p.uploader) || (p.id === 'ph-team-01' && !p.uploader)) p.uploader = TEAM_UPLOADER;
+  });
+  return d;
+}
+function ensureRealMembers(d){
+  if(!d || !Array.isArray(d.members)) return d;
+  REAL_MEMBERS.forEach(function(rm){
+    var exists = d.members.some(function(m){ return m && sameName(m.name, rm.name); });
+    if(!exists) d.members.push({id:rm.id, name:rm.name, number:rm.number, position:rm.position, role:rm.role});
+  });
+  return d;
+}
 function normalizeLoaded(d){
   if(!d || typeof d !== 'object') return null;
   if(!Array.isArray(d.members) || !Array.isArray(d.meetings) || !Array.isArray(d.photos)) return null;
@@ -783,7 +834,13 @@ function normalizeLoaded(d){
   if(!d.settings || typeof d.settings !== 'object') d.settings = {inviteCode: DEFAULT_INVITE_CODE};
   if(typeof d.settings.inviteCode !== 'string') d.settings.inviteCode = '';
   d.meetings.forEach(function(m){ if(m.status === 'upcoming' && !Array.isArray(m.rsvpGuests)) m.rsvpGuests = []; });
+  ensureRealMembers(d);
+  fixLegacyUploaders(d);
   d.v = STATE_VERSION;
+  return d;
+}
+function saveMigratedDirect(d){
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
   return d;
 }
 function loadState(){
@@ -792,6 +849,14 @@ function loadState(){
     if(raw){
       var data = JSON.parse(raw);
       if(data && data.v === STATE_VERSION){ var ok = normalizeLoaded(data); if(ok) return ok; }
+    }
+    var oldRawV3 = localStorage.getItem(OLD_KEY_V3);
+    if(oldRawV3){
+      var o3 = JSON.parse(oldRawV3);
+      if(o3 && o3.v === 3){
+        var m3 = normalizeLoaded({v:STATE_VERSION, members:o3.members, meetings:o3.meetings, photos:o3.photos, accounts:(o3.accounts && typeof o3.accounts === 'object') ? o3.accounts : {}, settings:(o3.settings && typeof o3.settings === 'object') ? o3.settings : {inviteCode: DEFAULT_INVITE_CODE}, updatedAt:o3.updatedAt || '', updatedBy:o3.updatedBy || ''});
+        if(m3) return saveMigratedDirect(m3);
+      }
     }
     var oldRaw = localStorage.getItem(OLD_KEY_V2);
     if(oldRaw){
@@ -802,7 +867,7 @@ function loadState(){
           migrated.members.forEach(function(m){ if(/^mem(0[1-9]|1[0-2])$/.test(m.id)) m.sample = true; });
           migrated.meetings.forEach(function(m){ if(/^m-(\d|upcoming)$/.test(m.id)) m.sample = true; });
           migrated.photos.forEach(function(p){ if(p.id === 'ph-team-01') p.asset = true; });
-          return migrated;
+          return saveMigratedDirect(migrated);
         }
       }
     }
@@ -811,17 +876,22 @@ function loadState(){
 }
 
 /* ---------- 내 로그인(이름) 기억 — PIN 평문은 저장하지 않는다 ---------- */
+var NAME_MAX = 24;
 function loadSession(){
   try{
     var raw = localStorage.getItem(SESSION_KEY);
     if(!raw) return null;
     var s = JSON.parse(raw);
-    if(s && s.name) return {name:String(s.name).slice(0,12)};
+    if(s && s.name){
+      var n = String(s.name).slice(0,NAME_MAX);
+      if(isLegacyUploader(n)) n = TEAM_UPLOADER;
+      return {name:n};
+    }
   }catch(e){}
   return null;
 }
 function setSession(name){
-  session = name ? {name:String(name).slice(0,12)} : null;
+  session = name ? {name:String(name).slice(0,NAME_MAX)} : null;
   try{
     if(session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     else localStorage.removeItem(SESSION_KEY);
@@ -860,6 +930,13 @@ var ui = {
    - PIN은 salt를 섞어 SHA-256 해시로만 저장 (서버·로컬 모두 평문 없음)
 ============================================================ */
 function nameKey(name){ return String(name||'').trim().replace(/\s+/g,'').toLowerCase(); }
+/* 이름(닉네임) 형식: 괄호 앞 이름, 괄호 안 닉네임 모두 1자 이상 (예: 안우상(윌리엄)) */
+var DISPLAY_NAME_ERR = '이름(닉네임) 형식으로 입력해 주세요. 예: 안우상(구 윌리엄)';
+function isValidDisplayName(name){
+  var m = /^([^()]+)\(([^()]+)\)$/.exec(String(name||'').trim());
+  if(!m) return false;
+  return m[1].trim().length > 0 && m[2].trim().length > 0;
+}
 function sameName(a, b){ return !!a && !!b && nameKey(a) === nameKey(b); }
 function memberByName(name){ return state.members.find(function(m){ return sameName(m.name, name); }) || null; }
 function myName(){ return session && session.name ? session.name : ''; }
@@ -955,8 +1032,9 @@ function submitLogin(){
   var pin = $('#lPin').value.trim();
   var errEl = $('#lErr');
   function fail(msg){ errEl.textContent = msg; errEl.classList.add('show'); }
-  if(!name){ fail('이름을 적어 주세요. 예) 우상'); $('#lName').focus(); return; }
-  if(name.length > 12){ fail('이름은 12자까지 넣어 주세요.'); return; }
+  if(!name){ fail('이름(닉네임)을 적어 주세요. 예: 안우상(구 윌리엄)'); $('#lName').focus(); return; }
+  if(name.length > NAME_MAX){ fail('이름(닉네임)은 ' + NAME_MAX + '자까지 넣어 주세요.'); return; }
+  if(!isValidDisplayName(name)){ fail(DISPLAY_NAME_ERR); $('#lName').focus(); return; }
   if(!/^\d{4}$/.test(pin)){ fail('PIN은 숫자 4자리예요. 예) 1234'); $('#lPin').focus(); return; }
   var code = (state.settings && state.settings.inviteCode) || '';
   if(code && $('#lCode').value.trim() !== code){ fail('팀 초대 코드가 맞지 않아요.'); $('#lCode').focus(); return; }
@@ -1111,6 +1189,7 @@ function applyRemoteMain(d){
   };
   if(typeof st.settings.inviteCode !== 'string') st.settings.inviteCode = '';
   st.meetings.forEach(function(m){ if(m.status === 'upcoming' && !Array.isArray(m.rsvpGuests)) m.rsvpGuests = []; });
+  fixLegacyUploaders(st);
   var localSrc = {};
   state.photos.forEach(function(p){ if(p.src) localSrc[p.id] = p.src; });
   st.photos.forEach(function(p){
@@ -1205,6 +1284,7 @@ function computeStats(){
     });
     return {
       id:mem.id, name:mem.name, number:mem.number, position:mem.position,
+      role: mem.role || '', sample: !!mem.sample,
       count:count, total:total, rate: total ? Math.round(count/total*100) : 0,
       history: history
     };
@@ -1288,15 +1368,6 @@ var ICO = {
   cam: "<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.1-2h5.6l1.1 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z'/><circle cx='12' cy='13' r='3.4'/></svg>",
   user: "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8.4' r='3.6'/><path d='M4.6 20c.8-3.7 3.6-5.6 7.4-5.6s6.6 1.9 7.4 5.6'/></svg>"
 };
-var CREST = "<svg class='crest' viewBox='0 0 48 48' aria-hidden='true'>"
-  + "<circle cx='24' cy='24' r='23' fill='#1E3932'/>"
-  + "<circle cx='24' cy='24' r='20.5' fill='none' stroke='#CBA258' stroke-width='1.1' opacity='.85'/>"
-  + "<path d='M9 30.5c4-3 8-3 12 0s8 3 12 0 5.5-2.2 7.5-1.2' fill='none' stroke='#F7F4EE' stroke-width='2.3' stroke-linecap='round'/>"
-  + "<path d='M12.5 36c3.3-2.2 6.6-2.2 10 0s6.6 2.2 10 0 4.6-1.5 6.5-.8' fill='none' stroke='#7FB5A2' stroke-width='1.8' stroke-linecap='round' opacity='.9'/>"
-  + "<circle cx='24' cy='19' r='6.4' fill='#F7F4EE'/>"
-  + "<path d='M24 14.4l4.6 3.3-1.8 5.4h-5.6l-1.8-5.4z' fill='#1E3932' opacity='.9'/>"
-  + "<circle cx='24' cy='19' r='6.4' fill='none' stroke='#1E3932' stroke-width='.8' opacity='.3'/>"
-  + "</svg>";
 
 function refreshDatalist(){
   var dl = $('#memberNames');
@@ -1375,15 +1446,20 @@ function renderHome(){
       + "<p class='memo-meta'>"+fmt(latest.date).dot+" ("+fmt(latest.date).wd+") · "+esc(latest.place||'')+"</p></div></section>";
   }
 
+  var execBar = "<p class='exec-bar' aria-label='임원진'>" + EXEC_BAR_ITEMS.map(function(x, i){
+    return "<span class='exec-item'>" + (i ? '· ' : '') + esc(x[0]) + ' ' + esc(x[1]) + "</span>";
+  }).join(' ') + "</p>";
+
   var meBtn = my
     ? "<button class='me-btn logged' data-action='open-me' aria-label='내 정보와 설정' title='"+esc(my)+"'><span>"+esc(my.trim().slice(0,1))+"</span><i class='me-dot'></i></button>"
     : "<button class='me-btn' data-action='open-me' aria-label='내 정보와 설정'>"+ICO.user+"</button>";
   var sampleBadge = hasSampleData() ? "<span class='sample-badge'>샘플</span>" : "";
   $('#tab-home').innerHTML = ""
-    + "<header class='brand'>" + CREST
+    + "<header class='brand'><img class='crest' src='assets/crest.png?v=2' alt='FC Siren 엠블럼'>"
     + "<div><h1>FC <em>Siren</em>"+sampleBadge+"</h1><p>함께 뛰고 웃은 추억 다이어리</p></div>"
     + "<span class='today'>"+todayStr+"</span>"
     + meBtn + "</header>"
+    + execBar
     + heroHtml
     + "<button class='stat-card' data-action='go-members' aria-label='멤버 출석률 자세히 보기'>"
     + "<span class='stat-num'>"+st.avg+"<small>%</small></span>"
@@ -1513,7 +1589,7 @@ function renderMembers(){
       + "<div class='mem-main' role='button' tabindex='0' data-action='toggle-mem' data-m='"+r.id+"' aria-expanded='"+(isOpen?'true':'false')+"'>"
       + "<span class='rank"+(i<3?' top':'')+"'>"+(i+1)+"</span>"
       + "<div class='jersey'>"+esc(r.number)+"</div>"
-      + "<div class='mem-info'><div class='mem-name'>"+esc(r.name)+(full?"<span class='badge-gold'>개근</span>":"")+"</div>"
+      + "<div class='mem-info'><div class='mem-name'>"+esc(r.name)+(r.role?"<span class='badge-role'>"+esc(r.role)+"</span>":"")+(full?"<span class='badge-gold'>개근</span>":"")+(r.sample?"<span class='sample-badge'>샘플</span>":"")+"</div>"
       + "<div class='mem-sub'>"+esc(POS[r.position]||r.position)+" · "+r.count+"/"+r.total+"경기</div></div>"
       + "<div class='mem-rate'><strong>"+r.rate+"%</strong><span>"+r.count+"회 참석</span></div>"
       + "</div>"
@@ -1853,7 +1929,7 @@ function savePhoto(){
   if(!d.photos.length){ showErr('pErr', '사진을 한 장 이상 골라 주세요.'); return; }
   if(!desc){ showErr('pErr', '사진 설명을 적어 주세요. 예) 경기 끝나고 첫 치맥!'); $('#pDesc').focus(); return; }
   if(!date){ showErr('pErr', '촬영 날짜를 골라 주세요.'); $('#pDate').focus(); return; }
-  if(!uploader){ showErr('pErr', '올린 사람을 적어 주세요. 예) 우상'); $('#pUploader').focus(); return; }
+  if(!uploader){ showErr('pErr', '올린 사람을 적어 주세요. 예: 안우상(구 윌리엄)'); $('#pUploader').focus(); return; }
   if(total < 1){ showErr('pErr', '함께한 사람을 한 명 이상 골라 주세요. 위 칩을 누르거나 직접 입력해 주세요.'); return; }
   hideErr('pErr');
 
@@ -2187,7 +2263,8 @@ window.__fcSiren = {
   isGoing: isGoing,
   sync: function(){ return {status: Sync.status, reason: Sync.reason, connected: !!Sync.db}; },
   version: STATE_VERSION,
-  appVersion: APP_VERSION
+  appVersion: APP_VERSION,
+  isValidDisplayName: isValidDisplayName
 };
 })();
 </script>
