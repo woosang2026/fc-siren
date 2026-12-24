@@ -1,0 +1,58 @@
+# FC Siren · 풋살 동호회 추억 다이어리 (v1.0.0)
+
+스타벅스 딥그린(`#006241`) + 크림(`#F7F4EE`) 감성의 가벼운 풋살 기록 웹앱.
+출석(참석) · 사진 앨범 · 한줄 기록만 담았습니다. (영상·회비 없음)
+
+## 폴더 구성
+- `index.html` — 앱 본체 (단일 파일, 외부 빌드 없음)
+- `manifest.json` — 아이폰 홈 화면 앱(standalone) 설정
+- `sync-config.js` — 팀 공유(Firebase Firestore) 스위치
+- `assets/icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png` — FC Siren 앱 아이콘 (스타벅스 딥그린 `#006241` + 골드 링 + 파도·축구공 크레스트, 안전 여백 포함)
+- `assets/team-photo-01.jpg` — 실제 FC Siren 단체 사진 1장
+- `README.md`
+
+## 브라우저에서 열면 바로 되는 것
+- 링크를 연 사람은 **로그인 없이 바로 읽기** (홈·앨범·기록·멤버).
+- 참석 체크·기록 추가·사진 올리기·멤버 추가·삭제 같은 **첫 글쓰기에서 `이름 + 4자리 PIN`** 확인.
+  - 처음 쓰는 이름이면 그 PIN으로 자동 가입.
+  - PIN은 `salt + SHA-256` 해시로만 저장 (평문 저장 안 함).
+  - 로그인(이름)은 이 기기에 기억되어 다음부터 바로 쓰기 가능.
+- 팀 초대 코드는 기본 꺼짐. 설정(홈 오른쪽 위 프로필 버튼)에서 원할 때 켤 수 있음.
+- 설정에서 **샘플 지우기** 1클릭 → 샘플 모임·멤버만 제거(실제 단체 사진과 직접 올린 기록은 유지).
+
+## 데이터 저장 구조
+- 로컬: `localStorage` (`fcSiren.v3`, 세션 `fcSiren.session.v1`) — 오프라인/연결 실패 시 폴백.
+- 공유(Firebase Firestore, 기존 `our-kickers-2027-c7e88` 프로젝트의 **분리된 컬렉션**만 사용):
+  - `fcSirenData/main` — 모임·멤버·참석(RSVP)·사진 메타데이터·계정 해시·설정. 사진 base64는 넣지 않음.
+  - `fcSirenPhotos/{photoId}` — 사진 1장씩 `{id, src, date, desc, uploader, createdAt}`.
+  - 업로드 사진은 캔버스로 긴 변 1080px·JPEG 0.72부터 자동 압축해 **base64 포함 500KB 이하**(하드 상한 700KB) 보장 → Firestore 1MiB 문서 한도 안전.
+  - `appData/main` 등 Our Kickers Forever 데이터는 이 앱이 읽지도 쓰지도 않음.
+
+## 팀 공유 켜는 순서 (안우상 님 몫)
+1. Firebase Console → `our-kickers-2027-c7e88` → Firestore → 규칙에서 아래 두 칸을 추가 허용 (기존 `appData` 규칙은 그대로 두고 두 블록만 추가).
+
+   ```
+   match /fcSirenData/{docId} {
+     allow read, write: if true;
+   }
+   match /fcSirenPhotos/{photoId} {
+     allow read, write: if true;
+   }
+   ```
+
+   ※ 지금 규칙은 `appData`만 허용되어 있어 `fcSirenData`·`fcSirenPhotos` 읽기/쓰기가 `403 PERMISSION_DENIED`입니다. 규칙은 나중에 팀원 전용으로 함께 잠그면 됩니다.
+2. 앱설정 → 「지금 연결 확인」을 누르거나 `sync-config.js`의 `firestore: false`를 `true`로 바꿔 배포하면 자동으로 실시간 동기화가 켜짐.
+   - 켜지면 `fcSirenData/main` 문서가 없을 때 현재 화면 상태로 첫 저장, 이후 `onSnapshot` 실시간 반영.
+   - 연결이 잠시 끊겨도 화면은 그대로이고 localStorage에 계속 저장됨.
+
+## 검증 (Playwright 390×844)
+- 콘솔 에러 0 · 가로 넘침 0 (홈·앨범·기록·멤버·시트)
+- 로그인(이름+PIN) → 참석 체크 → 새로고침 유지
+- 3000×4000 노이즈 사진 업로드 → 810×1080 · 383,839 bytes (≤500KB)로 압축 저장
+- 라이트박스 · 사진 수정 · 초대 코드 켜기/끄기 · 샘플 지우기
+- Firebase 동기화 로직은 compat SDK를 모의(Mock)로 바꿔 실시간 반영·문서 분리·크기 한도를 확인
+- 스크린샷: `downloads/fc-siren-live-01-home.png`, `downloads/fc-siren-live-02-album.png`
+
+## GitHub Pages 배포
+저장소 `woosang2026/fc-siren`(Public) 생성 후 이 폴더를 그대로 푸시하고 Settings → Pages → Deploy from branch `main` / `/ (root)`.
+배포 주소: `https://woosang2026.github.io/fc-siren/`
