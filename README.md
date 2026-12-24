@@ -37,21 +37,22 @@
   - 업로드 사진은 캔버스로 긴 변 1080px·JPEG 0.72부터 자동 압축해 **base64 포함 500KB 이하**(하드 상한 700KB) 보장 → Firestore 1MiB 문서 한도 안전.
   - `appData/main` 등 Our Kickers Forever 데이터는 이 앱이 읽지도 쓰지도 않음.
 
-## 팀 공유 켜는 순서 (안우상 님 몫)
-1. Firebase Console → `our-kickers-2027-c7e88` → Firestore → 규칙에서 아래 두 칸을 추가 허용 (기존 `appData` 규칙은 그대로 두고 두 블록만 추가).
+## 팀 공유 켜짐 (2026-12-24)
+1. Firebase Console → `our-kickers-2027-c7e88` → Firestore → 규칙에 아래 두 블록을 추가해 게시 완료 (기존 `appData` 규칙은 그대로).
 
    ```
-   match /fcSirenData/{docId} {
+   match /fcSirenData/{document=**} {
      allow read, write: if true;
    }
-   match /fcSirenPhotos/{photoId} {
+   match /fcSirenPhotos/{document=**} {
      allow read, write: if true;
    }
    ```
 
-   ※ 지금 규칙은 `appData`만 허용되어 있어 `fcSirenData`·`fcSirenPhotos` 읽기/쓰기가 `403 PERMISSION_DENIED`입니다. 규칙은 나중에 팀원 전용으로 함께 잠그면 됩니다.
-2. 앱설정 → 「지금 연결 확인」을 누르거나 `sync-config.js`의 `firestore: false`를 `true`로 바꿔 배포하면 자동으로 실시간 동기화가 켜짐.
+   ※ 아직 `allow read, write: if true` 임시 개방 상태 — 나중에 팀원 전용으로 함께 잠그면 됩니다.
+2. `sync-config.js`의 `firestore: true`로 배포 완료 — 앱을 열면 자동으로 실시간 동기화가 켜짐.
    - 켜지면 `fcSirenData/main` 문서가 없을 때 현재 화면 상태로 첫 저장, 이후 `onSnapshot` 실시간 반영.
+   - 2026-12-24 첫 저장 완료: `fcSirenData/main` = 실제 멤버 4명 + 단체 사진 1개(메타), 모임 0 · 계정 0 (샘플 없음). `fcSirenPhotos` 비어 있음. `appData/main`은 그대로.
    - 연결이 잠시 끊겨도 화면은 그대로이고 localStorage에 계속 저장됨.
 
 ## 검증 (Playwright 390×844)
@@ -62,6 +63,7 @@
 - 이전 `fcSiren.v4` 캐시 자동 이전(샘플 제거·계정 해시 보존·실제 사진 유지)
 - 이름(닉네임) 형식 검증 유지 · 라이트박스 열기/닫기
 - 스크린샷: `downloads/fc-siren-v5-home.png`, `downloads/fc-siren-v5-memories.png`, `downloads/fc-siren-v5-members.png`
+- 공유 켬 재검증(2026-12-24, `firestore: true`): 실시간 동기화 `live` 약 2.3초 · 설정 시트 `● 실시간 동기화 중` 배지 · 콘솔 에러 0 · 가로 넘침 0 · 새로고침 자동 재연결 · 실제 멤버 4명/단체 사진 1개 유지 → `downloads/fc-siren-sync-on-home.png`, `downloads/fc-siren-sync-settings.png`
 
 ## GitHub Pages 배포
 저장소 `woosang2026/fc-siren`(Public) 생성 후 이 폴더를 그대로 푸시하고 Settings → Pages → Deploy from branch `main` / `/ (root)`.

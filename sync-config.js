@@ -7,4 +7,4 @@
          fcSirenPhotos/{photoId}
    - 기존 Our Kickers Forever 데이터(appData/main)는 이 앱이 건드리지 않는다.
 ============================================================ */
-window.FC_SIREN_SYNC = { firestore: false };
+window.FC_SIREN_SYNC = { firestore: true };
