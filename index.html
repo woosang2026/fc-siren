@@ -69,18 +69,22 @@ svg{flex:none}
 @media (prefers-reduced-motion:reduce){.tab{animation:none}}
 
 /* ---------- Home ---------- */
-.brand{display:flex;align-items:center;gap:10px;padding:6px 2px 16px}
-.brand .crest{width:42px;height:42px;display:block;border-radius:50%;object-fit:cover;filter:drop-shadow(0 4px 8px rgba(30,57,50,.2))}
-.brand h1{font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+.brand{display:flex;align-items:center;gap:8px;padding:6px 2px 16px}
+.brand .crest{width:40px;height:40px;display:block;border-radius:50%;object-fit:cover;filter:drop-shadow(0 4px 8px rgba(30,57,50,.2))}
+.brand .brand-txt{flex:1;min-width:0}
+.brand h1{font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;white-space:nowrap}
 .brand h1 em{font-style:italic;font-family:Georgia,"Noto Serif CJK KR",serif;font-weight:700;letter-spacing:-0.02em;color:var(--green)}
-.brand p{font-size:11.5px;color:var(--sub);margin-top:3px;letter-spacing:.01em}
-.brand .today{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--sub);background:#EFEADF;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.brand p{font-size:11.5px;color:var(--sub);margin-top:3px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .today{flex:none;font-size:11.5px;font-weight:700;color:var(--sub);background:#EFEADF;padding:6px 8px;border-radius:999px;white-space:nowrap}
 .me-btn{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
   background:#fff;border:1.5px solid #E2DACB;color:var(--green);font-size:13px;font-weight:800;letter-spacing:-.02em;
   box-shadow:0 4px 10px rgba(30,57,50,.07);position:relative;transition:transform .15s}
 .me-btn:active{transform:scale(.94)}
 .me-btn.logged{background:var(--green);border-color:var(--green);color:#fff}
 .me-btn svg{width:18px;height:18px}
+.me-btn.auth-pill{width:auto;height:36px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.02em;
+  background:var(--green);border-color:var(--green);color:#fff;white-space:nowrap;box-shadow:0 5px 12px rgba(0,98,65,.24)}
+.me-btn.auth-pill:active{transform:scale(.96)}
 .me-btn .me-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
 .sample-badge{display:inline-block;font-size:9.5px;font-weight:800;color:#8A6A2C;background:var(--gold-soft);
   padding:2px 6px;border-radius:999px;margin-left:6px;vertical-align:2px;letter-spacing:0}
@@ -346,6 +350,12 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
 .colon{font-weight:800;color:#A9B2AC}
 .hint{font-size:11px;color:#A6AFA9;margin:6px 3px 0;line-height:1.45}
 .hint:empty{display:none}
+.auto-who{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:15px;background:#EAF3EF;border:1.5px solid #D3E4DA;
+  color:var(--green);font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.auto-who[hidden]{display:none}
+.auto-who .auto-ic{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;flex:none}
+.auto-who b{font-weight:800}
 .form-err{font-size:12px;font-weight:700;color:#B4553F;margin:12px 2px 0;display:none;line-height:1.45}
 .form-err.show{display:block}
 
@@ -398,10 +408,24 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Login (이름 + 4자리 PIN) ---------- */
+.auth-seg{display:flex;gap:5px;background:#ECE6DA;border-radius:18px;padding:4px;margin:2px 0 14px}
+.auth-seg button{flex:1;padding:8px 4px 7px;border-radius:14px;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.2;white-space:nowrap;transition:.2s}
+.auth-seg button b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.auth-seg button small{display:block;font-size:10.5px;font-weight:600;color:#8D9892;margin-top:2px}
+.auth-seg button.on{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(30,57,50,.10)}
+.auth-seg button.on small{color:var(--green);opacity:.82}
 .login-lead{font-size:13px;color:var(--sub);line-height:1.6;padding:2px 3px 4px;word-break:keep-all}
 .login-lead b{color:var(--ink);font-weight:800}
 .pin-inp{letter-spacing:.32em;font-size:18px;font-weight:800}
 .pin-inp::placeholder{letter-spacing:.18em;font-weight:700}
+.member-quick{margin-top:10px;padding:10px 10px 9px;background:#F8F5EF;border:1px solid #EFE9DD;border-radius:14px}
+.member-quick[hidden]{display:none}
+.member-quick .mq-label{display:block;font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.01em;margin:0 2px 7px}
+.mq-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.mq-chip{width:100%;height:32px;padding:0 8px;border-radius:999px;background:#fff;border:1px solid #E3DCCF;font-size:11.5px;font-weight:700;color:#3D544C;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.15s}
+.mq-chip:active{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.mq-chip.on{background:var(--green);border-color:var(--green);color:#fff}
 
 /* ---------- Settings (내 정보 · 설정) ---------- */
 .me-card{display:flex;align-items:center;gap:12px;background:#F8F5EF;border:1.5px solid #EBE5D9;border-radius:20px;padding:14px}
@@ -519,6 +543,7 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
           <div class="field">
             <label for="pUploader">올린 사람 <em>*</em></label>
             <input id="pUploader" class="inp" type="text" placeholder="예: 안우상(구 윌리엄)" maxlength="24" autocomplete="off" list="memberNames">
+            <div class="auto-who" id="pUploaderAuto" hidden></div>
             <datalist id="memberNames"></datalist>
           </div>
           <div class="field">
@@ -569,20 +594,28 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
         <div class="sheet-grab"></div>
         <div class="sheet-head">
-          <h2 id="loginTitle">팀원 확인</h2>
+          <h2 id="loginTitle">로그인 / 회원가입</h2>
           <button class="sheet-close" data-action="close-login" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="sheet-body">
-          <p class="login-lead"><b>이름(닉네임)</b>과 <b>4자리 PIN</b>만 넣으면 돼요.<br>처음 쓰는 이름이면 이 PIN으로 바로 가입됩니다.</p>
+          <div class="auth-seg" role="tablist" aria-label="회원가입 또는 로그인 선택">
+            <button type="button" class="on" data-action="auth-mode" data-mode="signup" role="tab" aria-selected="true"><b>처음 왔어요</b><small>회원가입</small></button>
+            <button type="button" data-action="auth-mode" data-mode="login" role="tab" aria-selected="false"><b>기존 멤버</b><small>로그인</small></button>
+          </div>
+          <p class="login-lead" id="authLead"></p>
           <div class="field">
             <label for="lName">이름(닉네임) <em>*</em></label>
-            <input id="lName" class="inp" type="text" placeholder="예: 안우상(구 윌리엄)" maxlength="24" autocomplete="off">
-            <p class="hint">스타벅스 이름(닉네임) 형식으로 입력해 주세요.</p>
+            <input id="lName" class="inp" type="text" placeholder="예: 홍길동(에디)" maxlength="24" autocomplete="off">
+            <p class="hint" id="authNameHint"></p>
+            <div class="member-quick" id="lMemberQuick" hidden>
+              <span class="mq-label">팀 멤버면 눌러서 이름 채우기</span>
+              <div class="mq-chips" id="lMemberChips"></div>
+            </div>
           </div>
           <div class="field">
-            <label for="lPin">4자리 PIN</label>
+            <label for="lPin" id="lPinLabel">4자리 PIN 설정 <em>*</em></label>
             <input id="lPin" class="inp pin-inp" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off">
-            <p class="hint">PIN은 SHA-256 해시로만 저장돼요. 평문으로는 남지 않아요.</p>
+            <p class="hint" id="lPinHint"></p>
           </div>
           <div class="field" id="lCodeField" hidden>
             <label for="lCode">팀 초대 코드</label>
@@ -591,7 +624,7 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
           <p class="form-err" id="lErr"></p>
         </div>
         <div class="sheet-foot">
-          <button class="primary-btn" data-action="login-submit">시작하기</button>
+          <button class="primary-btn" id="lSubmit" data-action="login-submit">회원가입 완료</button>
         </div>
       </div>
     </div>
@@ -623,7 +656,7 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
 /* ============================================================
    기본 상수 & 유틸
 ============================================================ */
-var APP_VERSION = '1.1.0';
+var APP_VERSION = '1.2.0';
 var STATE_VERSION = 5;
 var KEY = 'fcSiren.v5';
 var OLD_KEY_V4 = 'fcSiren.v4';
@@ -899,7 +932,8 @@ var ui = {
   memDraft:{pos:'MF'},
   lb:null,           // {ids:[], idx}
   popPhoto:null,
-  afterLogin:null
+  afterLogin:null,
+  authMode:'signup'  // signup(처음 왔어요) | login(기존 멤버)
 };
 
 /* ============================================================
@@ -908,7 +942,7 @@ var ui = {
 ============================================================ */
 function nameKey(name){ return String(name||'').trim().replace(/\s+/g,'').toLowerCase(); }
 /* 이름(닉네임) 형식: 괄호 앞 이름, 괄호 안 닉네임 모두 1자 이상 (예: 안우상(윌리엄)) */
-var DISPLAY_NAME_ERR = '이름(닉네임) 형식으로 입력해 주세요. 예: 안우상(구 윌리엄)';
+var DISPLAY_NAME_ERR = '이름(닉네임) 형식으로 입력해 주세요. 예: 홍길동(에디)';
 function isValidDisplayName(name){
   var m = /^([^()]+)\(([^()]+)\)$/.exec(String(name||'').trim());
   if(!m) return false;
@@ -981,16 +1015,78 @@ function randomSalt(){
 }
 function pinDigest(key, salt, pin){ return sha256Hex(salt + ':' + key + ':' + pin); }
 
-function openLoginSheet(after){
+var AUTH_LEAD = {
+  signup: "<b>이름(닉네임) + 4자리 PIN</b>만 정하면 바로 가입돼요.<br>기존 팀원은 같은 이름으로 PIN만 처음 등록하면 이어져요.",
+  login: "<b>가입할 때 정한 이름(닉네임)</b>과 <b>4자리 PIN</b>을 넣어 주세요."
+};
+var AUTH_NAME_HINT_DEFAULT = '예: 홍길동(에디) · 이름과 괄호 안 닉네임을 둘 다 적어 주세요.';
+var AUTH_NAME_HINT_LOGIN = '가입할 때 정한 이름(닉네임) 형식 그대로 넣어 주세요.';
+function syncMemberChipState(){
+  var name = $('#lName') ? $('#lName').value.trim() : '';
+  Array.prototype.forEach.call(document.querySelectorAll('.mq-chip'), function(c){
+    c.classList.toggle('on', !!name && sameName(c.dataset.name, name));
+  });
+}
+function updateAuthNameHint(){
+  var hint = $('#authNameHint');
+  if(!hint) return;
+  var name = $('#lName').value.trim();
+  if(ui.authMode === 'login'){
+    hint.textContent = AUTH_NAME_HINT_LOGIN;
+  } else if(name && state.accounts && state.accounts[nameKey(name)]){
+    hint.textContent = '이미 가입된 이름이에요. 위 「기존 멤버 로그인」에서 PIN으로 로그인해 주세요.';
+  } else if(name && memberByName(name)){
+    hint.textContent = '기존 팀원 이름이에요. 4자리 PIN만 처음 정하면 바로 이어져요.';
+  } else {
+    hint.textContent = AUTH_NAME_HINT_DEFAULT;
+  }
+  syncMemberChipState();
+}
+function renderMemberQuick(){
+  var wrap = $('#lMemberQuick');
+  var box = $('#lMemberChips');
+  if(!wrap || !box) return;
+  var list = [];
+  if(ui.authMode !== 'login'){
+    list = state.members.filter(function(m){
+      return !(state.accounts && state.accounts[nameKey(m.name)]);
+    });
+  }
+  if(!list.length){ wrap.hidden = true; box.innerHTML = ''; return; }
+  box.innerHTML = list.map(function(m){
+    return "<button type='button' class='mq-chip' data-action='pick-member' data-name='" + esc(m.name) + "'>" + esc(m.name) + "</button>";
+  }).join('');
+  wrap.hidden = false;
+  syncMemberChipState();
+}
+function setAuthMode(mode, focus){
+  ui.authMode = mode === 'login' ? 'login' : 'signup';
+  var signup = ui.authMode === 'signup';
+  Array.prototype.forEach.call(document.querySelectorAll('.auth-seg [data-action="auth-mode"]'), function(b){
+    var on = b.dataset.mode === ui.authMode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  var lead = $('#authLead'); if(lead) lead.innerHTML = signup ? AUTH_LEAD.signup : AUTH_LEAD.login;
+  var pl = $('#lPinLabel'); if(pl) pl.innerHTML = (signup ? '4자리 PIN 설정' : '4자리 PIN') + ' <em>*</em>';
+  var ph = $('#lPinHint'); if(ph) ph.textContent = signup ? '처음 정하는 4자리 숫자예요. 다음부터 이 PIN으로 로그인해요.' : '가입할 때 정한 4자리 PIN을 넣어 주세요.';
+  var sb = $('#lSubmit'); if(sb) sb.textContent = signup ? '회원가입 완료' : '로그인';
+  hideErr('lErr');
+  updateAuthNameHint();
+  renderMemberQuick();
+  if(focus){ setTimeout(function(){ try{ $('#lName').focus({preventScroll:true}); }catch(e){} }, 30); }
+}
+function openLoginSheet(after, mode){
   ui.afterLogin = typeof after === 'function' ? after : null;
-  $('#lName').value = session ? session.name : '';
+  $('#lName').value = '';
   $('#lPin').value = '';
   $('#lErr').classList.remove('show');
   var needCode = !!(state.settings && state.settings.inviteCode);
   $('#lCodeField').hidden = !needCode;
   $('#lCode').value = '';
+  setAuthMode(mode === 'login' ? 'login' : 'signup', false);
   openOverlay('loginOverlay');
-  setTimeout(function(){ try{ (session ? $('#lPin') : $('#lName')).focus({preventScroll:true}); }catch(e){} }, 320);
+  setTimeout(function(){ try{ $('#lName').focus({preventScroll:true}); }catch(e){} }, 320);
 }
 function closeLoginSheet(){
   closeOverlay('loginOverlay');
@@ -1005,24 +1101,35 @@ function requireLogin(after){
   return false;
 }
 function submitLogin(){
+  var mode = ui.authMode === 'login' ? 'login' : 'signup';
   var name = $('#lName').value.trim().replace(/\s+/g,' ');
   var pin = $('#lPin').value.trim();
   var errEl = $('#lErr');
   function fail(msg){ errEl.textContent = msg; errEl.classList.add('show'); }
-  if(!name){ fail('이름(닉네임)을 적어 주세요. 예: 안우상(구 윌리엄)'); $('#lName').focus(); return; }
+  if(!name){ fail('이름(닉네임)을 적어 주세요. 예: 홍길동(에디)'); $('#lName').focus(); return; }
   if(name.length > NAME_MAX){ fail('이름(닉네임)은 ' + NAME_MAX + '자까지 넣어 주세요.'); return; }
   if(!isValidDisplayName(name)){ fail(DISPLAY_NAME_ERR); $('#lName').focus(); return; }
-  if(!/^\d{4}$/.test(pin)){ fail('PIN은 숫자 4자리예요. 예) 1234'); $('#lPin').focus(); return; }
+  if(!/^\d{4}$/.test(pin)){ fail('4자리 PIN을 숫자로 넣어 주세요. 예) 1234'); $('#lPin').focus(); return; }
   var code = (state.settings && state.settings.inviteCode) || '';
   if(code && $('#lCode').value.trim() !== code){ fail('팀 초대 코드가 맞지 않아요.'); $('#lCode').focus(); return; }
   var key = nameKey(name);
   if(!state.accounts) state.accounts = {};
   var acc = state.accounts[key];
   var isNew = false;
-  if(acc){
+  if(mode === 'login'){
+    if(!acc){
+      fail(memberByName(name)
+        ? '아직 PIN을 등록하지 않았어요. 위 「처음 왔어요」에서 이 이름으로 PIN을 처음 정해 주세요.'
+        : '가입된 적 없는 이름이에요. 처음이면 위 「처음 왔어요」에서 시작해 주세요.');
+      $('#lPin').focus(); return;
+    }
     if(pinDigest(key, acc.salt, pin) !== acc.pinHash){ fail('이 이름의 PIN이 달라요. 다시 확인해 주세요.'); $('#lPin').focus(); return; }
     setSession(acc.name || name);
   } else {
+    if(acc){
+      fail('이미 가입된 이름이에요. 위 「기존 멤버 로그인」에서 PIN으로 로그인해 주세요.');
+      $('#lPin').focus(); return;
+    }
     var salt = randomSalt();
     state.accounts[key] = {name: name, salt: salt, pinHash: pinDigest(key, salt, pin), createdAt: new Date().toISOString()};
     setSession(name);
@@ -1035,7 +1142,7 @@ function submitLogin(){
   $('#loginOverlay').classList.remove('open');
   setTimeout(function(){ $('#loginOverlay').hidden = true; }, 260);
   renderAll();
-  toast((session ? session.name : '팀원') + ' 님, 반가워요!' + (isNew ? ' · PIN 등록 완료' : ''));
+  toast((session ? session.name : '팀원') + ' 님, 반가워요!' + (isNew ? ' · 회원가입 완료' : ''));
   if(after){ try{ after(); }catch(e){} }
 }
 function logout(){
@@ -1420,7 +1527,7 @@ function renderHome(){
 
   var meBtn = my
     ? "<button class='me-btn logged' data-action='open-me' aria-label='내 정보와 설정' title='"+esc(my)+"'><span>"+esc(my.trim().slice(0,1))+"</span><i class='me-dot'></i></button>"
-    : "<button class='me-btn' data-action='open-me' aria-label='내 정보와 설정'>"+ICO.user+"</button>";
+    : "<button class='me-btn auth-pill' data-action='open-auth' aria-label='회원가입 또는 로그인'><span>가입·로그인</span></button>";
 
   var statNum = st.total ? (st.avg + "<small>%</small>") : "–";
   var statSub = st.total
@@ -1429,7 +1536,7 @@ function renderHome(){
 
   $('#tab-home').innerHTML = ""
     + "<header class='brand'><img class='crest' src='assets/crest.png?v=2' alt='FC Siren 엠블럼'>"
-    + "<div><h1>FC <em>Siren</em></h1><p>함께 뛰고 웃은 추억 다이어리</p></div>"
+    + "<div class='brand-txt'><h1>FC <em>Siren</em></h1><p>함께 뛰고 웃은 추억 다이어리</p></div>"
     + "<span class='today'>"+todayStr+"</span>"
     + meBtn + "</header>"
     + execBar
@@ -1557,8 +1664,8 @@ function renderSettings(){
       + "<button class='link-btn' data-action='logout'>로그아웃</button></div>";
   } else {
     html += "<div class='me-card'><div class='me-av off'>"+ICO.user+"</div>"
-      + "<div class='me-txt'><strong>아직 로그인 전</strong><span>이름 + 4자리 PIN으로 팀원 확인</span></div>"
-      + "<button class='link-btn' data-action='open-login'>로그인</button></div>";
+      + "<div class='me-txt'><strong>로그인 / 회원가입</strong><span>처음이면 이름 + PIN 4자리</span></div>"
+      + "<button class='link-btn' data-action='open-login'>가입·로그인</button></div>";
   }
   var syncExtra = info.cls === 'live' ? '' : "<div class='set-inline'><button class='link-btn danger' data-action='sync-retry'>지금 연결 확인</button></div>";
   html += "<div class='set-sec'><h3>공유 동기화</h3><div class='set-row'>"
@@ -1689,6 +1796,18 @@ function deleteUpcoming(){
 /* ============================================================
    사진 올리기 / 수정 시트
 ============================================================ */
+function setUploaderAuto(name, auto){
+  var inp = $('#pUploader');
+  var box = $('#pUploaderAuto');
+  if(!inp || !box) return;
+  inp.hidden = !!auto;
+  box.hidden = !auto;
+  if(auto){
+    box.innerHTML = "<span class='auto-ic'>✓</span><span>자동 입력됨 · <b>" + esc(name) + "</b></span>";
+  } else {
+    box.innerHTML = '';
+  }
+}
 function openPhotoSheet(mode, photoId){
   ui.photoDraft = {mode: mode, editId: photoId || null, photos: [], memberIds: new Set(), baseCount: 0};
   var d = ui.photoDraft;
@@ -1702,14 +1821,19 @@ function openPhotoSheet(mode, photoId){
     $('#pDate').value = p.date || toISO(new Date());
     $('#pPlace').value = p.place || '';
     $('#pUploader').value = p.uploader || '';
+    setUploaderAuto('', false);
     $('#pGuests').value = p.guestNames || '';
     $('#photoTitle').textContent = '추억 수정';
     $('#pSave').textContent = '수정 저장';
   } else {
+    var loginName = myName();
+    var selfMem = loginName ? memberByName(loginName) : null;
+    if(selfMem) d.memberIds.add(selfMem.id);
     $('#pDesc').value = '';
     $('#pDate').value = toISO(new Date());
     $('#pPlace').value = '';
-    $('#pUploader').value = myName();
+    $('#pUploader').value = loginName;
+    setUploaderAuto(loginName, !!loginName);
     $('#pGuests').value = '';
     $('#photoTitle').textContent = '추억 올리기';
     $('#pSave').textContent = '추억 올리기';
@@ -2045,7 +2169,12 @@ document.addEventListener('click', function(e){
     }
     case 'open-mem': requireLogin(openMemSheet); break;
     case 'open-me': renderSettings(); openOverlay('meOverlay'); break;
-    case 'open-login': closeOverlay('meOverlay'); openLoginSheet(function(){ renderSettings(); openOverlay('meOverlay'); }); break;
+    case 'open-auth': openLoginSheet(); break;
+    case 'open-login': closeOverlay('meOverlay'); openLoginSheet(function(){ renderSettings(); openOverlay('meOverlay'); }, 'login'); break;
+    case 'auth-mode': setAuthMode(t.dataset.mode, true); break;
+    case 'pick-member':
+      if(t.dataset.name){ $('#lName').value = t.dataset.name; hideErr('lErr'); updateAuthNameHint(); $('#lPin').focus(); }
+      break;
     case 'login-submit': submitLogin(); break;
     case 'close-login': closeLoginSheet(); break;
     case 'logout': logout(); break;
@@ -2116,8 +2245,8 @@ $('#pGuests').addEventListener('input', function(){ hideErr('pErr'); updateWithC
 $('#pDesc').addEventListener('input', function(){ hideErr('pErr'); });
 $('#pUploader').addEventListener('input', function(){ hideErr('pErr'); });
 $('#pDate').addEventListener('change', function(){ hideErr('pErr'); });
-$('#lName').addEventListener('input', function(){ hideErr('lErr'); });
-$('#lPin').addEventListener('input', function(){ hideErr('lErr'); });
+$('#lName').addEventListener('input', function(){ hideErr('lErr'); updateAuthNameHint(); });
+$('#lPin').addEventListener('input', function(){ hideErr('lErr'); this.value = this.value.replace(/\D/g,'').slice(0,4); });
 $('#lCode').addEventListener('input', function(){ hideErr('lErr'); });
 $('#lName').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('#lPin').focus(); } });
 $('#lPin').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitLogin(); } });
