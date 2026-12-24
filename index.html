@@ -202,6 +202,7 @@ svg{flex:none}
 .pc-img:active img{transform:scale(1.03)}
 .pc-body{padding:14px 8px 6px}
 .pc-desc{font-size:16px;font-weight:800;letter-spacing:-0.025em;line-height:1.42;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.pc-date{font-size:11.5px;font-weight:600;color:#9AA39E;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .pc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:8px}
 .pc-meta .sep{width:3px;height:3px;border-radius:50%;background:#B9C2BC;display:inline-block}
 .pc-people{font-size:11.5px;font-weight:600;color:var(--sub);line-height:1.55;margin-top:6px;word-break:keep-all}
@@ -268,6 +269,13 @@ svg{flex:none}
 .seg{display:flex;background:#ECE6DA;border-radius:999px;padding:3px;margin:0 0 12px}
 .seg button{flex:1;height:34px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--sub);transition:.2s}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(30,57,50,.10)}
+/* 연간 참석률 연도 선택 바 */
+.year-bar{display:flex;gap:6px;overflow-x:auto;margin:0 -2px 8px;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.year-bar::-webkit-scrollbar{display:none}
+.year-pill{flex:none;height:34px;padding:0 14px;border-radius:999px;background:#ECE6DA;color:var(--sub);font-size:12.5px;font-weight:700;letter-spacing:-.01em;transition:.2s;font-variant-numeric:tabular-nums}
+.year-pill.on{background:var(--green);color:#fff;box-shadow:0 4px 10px -4px rgba(0,98,65,.5)}
+.year-sum{font-size:12px;font-weight:700;color:#4C6058;padding:0 2px 12px;letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
+.year-sum b{color:var(--green);font-weight:800}
 .mem-list{display:flex;flex-direction:column;gap:9px}
 .mem-card{background:var(--card);border-radius:20px;padding:13px 14px 12px 10px;box-shadow:0 4px 14px rgba(30,57,50,.045);
   border:1px solid rgba(30,57,50,.04)}
@@ -278,6 +286,7 @@ svg{flex:none}
 .mem-card.hide-rank .rank{visibility:hidden}
 .jersey{width:42px;height:42px;border-radius:50%;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;
   font-size:15px;font-weight:800;letter-spacing:-.03em;flex:none;font-variant-numeric:tabular-nums}
+.jersey.init{font-size:17px;letter-spacing:-.04em}
 .mem-info{flex:1;min-width:0}
 .mem-name{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge-gold{font-size:10px;font-weight:800;color:#8A6A2C;background:var(--gold-soft);border-radius:999px;padding:2px 7px;letter-spacing:.01em;flex:none}
@@ -299,6 +308,8 @@ svg{flex:none}
 .hist.no .h-mark{background:#F1EDE4;color:#B1B8B3}
 .hist.no .h-place{color:#9AA39E}
 .hist .h-place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:var(--sub);letter-spacing:.01em;padding:0 2px 6px}
+.hist-head b{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
 
 /* ---------- Tab bar ---------- */
 .tabbar{flex:none;display:flex;background:rgba(255,253,249,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -358,11 +369,20 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
 .auto-who b{font-weight:800}
 .form-err{font-size:12px;font-weight:700;color:#B4553F;margin:12px 2px 0;display:none;line-height:1.45}
 .form-err.show{display:block}
+/* 사진 올리기 시트 — 참석자·날짜는 아래에 조용히 */
+.quiet-box{background:#F8F5EF;border:1px solid #EFE9DD;border-radius:16px;padding:12px 12px 10px}
+.quiet-box .f-label{margin-bottom:8px;padding:0 2px}
+.quiet-box .f-label small{font-weight:600;color:#A0AAA4;font-size:10.5px}
+.quiet-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:0 2px}
+.quiet-row label{font-size:12px;font-weight:700;color:var(--sub);flex:none;display:flex;align-items:baseline;gap:4px}
+.quiet-row label small{font-weight:600;color:#A6AFA9;font-size:10.5px}
+.quiet-row input[type=date].inp{flex:1;min-width:0;height:40px;min-height:40px;line-height:37px;font-size:13px;border-radius:12px;background:transparent;color:#4C6058;border-color:#E7E1D6}
 
 .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 .chip{display:flex;align-items:center;gap:8px;height:42px;padding:0 9px 0 7px;border-radius:13px;background:#F8F5EF;border:1.5px solid transparent;
   font-size:12.5px;font-weight:600;color:#3D544C;text-align:left;transition:.15s;min-width:0}
 .chip .c-num{width:26px;height:26px;border-radius:50%;background:#EDE8DD;color:#6E7C75;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.chip .c-num.init{font-size:11.5px;letter-spacing:-.03em}
 .chip .c-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip .c-ck{display:none;width:17px;height:17px;border-radius:50%;background:var(--green);color:#fff;align-items:center;justify-content:center;flex:none}
 .chip.on{background:#EAF3EF;border-color:var(--green);color:var(--ink);font-weight:700}
@@ -528,30 +548,19 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
             <p class="hint">여러 장 골라도 긴 변 1080px·500KB 이하로 자동 줄여서 저장해요.</p>
           </div>
           <div class="field">
-            <label for="pDesc">설명 <em>*</em></label>
+            <label for="pDesc">멘트 <em>*</em></label>
             <textarea id="pDesc" class="inp" rows="2" placeholder="예: 경기 끝나고 첫 치맥! / 생일 선물 감사합니다" maxlength="70"></textarea>
           </div>
-          <div class="field">
-            <label for="pDate">날짜 <em>*</em></label>
-            <input id="pDate" class="inp" type="date">
-            <p class="hint">예: 2026-12-24</p>
-          </div>
-          <div class="field">
-            <label for="pPlace">장소</label>
-            <input id="pPlace" class="inp" type="text" placeholder="예: 야탑 실내 풋살장 / 삼겹살 회식" maxlength="40" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="pUploader">올린 사람 <em>*</em></label>
-            <input id="pUploader" class="inp" type="text" placeholder="예: 안우상(구 윌리엄)" maxlength="24" autocomplete="off" list="memberNames">
-            <div class="auto-who" id="pUploaderAuto" hidden></div>
-            <datalist id="memberNames"></datalist>
-          </div>
-          <div class="field">
-            <div class="f-label"><span>함께한 사람(참석자) <em>*</em></span><span class="count" id="pWithCount">0명</span></div>
+          <div class="field quiet-box">
+            <div class="f-label"><span>함께한 사람 <small>(선택 · 연간 출석률에 쌓여요)</small></span><span class="count" id="pWithCount">0명</span></div>
             <div class="chips" id="pChips"></div>
-            <input id="pGuests" class="inp" style="margin-top:8px" type="text" placeholder="예: 게스트 4명 이름 (위에서 멤버를 눌러도 돼요)" maxlength="120" autocomplete="off" aria-label="함께한 사람 직접 입력">
-            <p class="hint" id="pHint"></p>
+            <p class="hint" id="pHint">누른 멤버만 그날 참석으로 집계돼요. 안 눌러도 사진은 그대로 올라가요.</p>
           </div>
+          <div class="quiet-row">
+            <label for="pDate">날짜 <small>오늘 자동</small></label>
+            <input id="pDate" class="inp" type="date">
+          </div>
+          <datalist id="memberNames"></datalist>
           <p class="form-err" id="pErr"></p>
         </div>
         <div class="sheet-foot">
@@ -575,7 +584,7 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
           </div>
           <div class="field">
             <label for="mNum">등번호 <small style="font-weight:600;color:#A0AAA4;font-size:11px">(선택)</small></label>
-            <input id="mNum" class="inp" type="number" inputmode="numeric" min="1" max="99" placeholder="비워두면 자동으로 정해요">
+            <input id="mNum" class="inp" type="number" inputmode="numeric" min="1" max="99" placeholder="비워두면 이름 첫 글자로 표시해요">
           </div>
           <div class="field">
             <div class="f-label"><span>포지션</span></div>
@@ -656,7 +665,7 @@ input[type=time].inp{display:block;line-height:45px;min-height:48px}
 /* ============================================================
    기본 상수 & 유틸
 ============================================================ */
-var APP_VERSION = '1.2.0';
+var APP_VERSION = '1.3.0';
 var STATE_VERSION = 5;
 var KEY = 'fcSiren.v5';
 var OLD_KEY_V4 = 'fcSiren.v4';
@@ -669,19 +678,23 @@ var POS_ORDER = ['GK','DF','MF','FW'];
 var TEAM_PHOTO = 'assets/team-photo-01.jpg';
 var TEAM_PHOTO_DESC = '실내 풋살장 단체 한 컷 — FC Siren 화이팅!';
 var TEAM_PHOTO_DATE = '2026-12-20';
-var TEAM_PHOTO_PLACE = '야탑 실내 풋살장';
+var TEAM_PHOTO_PLACE = '';
+var TEAM_PHOTO_PLACE_OLD = '야탑 실내 풋살장';
 var TEAM_PHOTO_BASE_COUNT = 8;
 
 /* ---------- FC Siren 임원진 / 실제 멤버 ---------- */
 var TEAM_UPLOADER = '안우상(구 윌리엄)';
 var LEGACY_UPLOADER = '우상';
 var LEGACY_UPLOADER_V2 = '안우상(윌리엄)';
+/* 실제 등번호는 아직 정해진 것이 없어 비워 둔다 → 화면에는 이름 첫 글자로 표시 */
 var REAL_MEMBERS = [
-  {id:'mem-r1', name:'김현진(톰)', number:14, position:'MF', role:'회장'},
-  {id:'mem-r2', name:'이동욱(유케이)', number:15, position:'DF', role:'명예회장'},
-  {id:'mem-r3', name:'박수형(리암)', number:16, position:'MF', role:'총무'},
-  {id:'mem-r4', name:'안우상(구 윌리엄)', number:17, position:'MF', role:'총무'}
+  {id:'mem-r1', name:'김현진(톰)', number:'', position:'MF', role:'회장'},
+  {id:'mem-r2', name:'이동욱(유케이)', number:'', position:'DF', role:'명예회장'},
+  {id:'mem-r3', name:'박수형(리암)', number:'', position:'MF', role:'총무'},
+  {id:'mem-r4', name:'안우상(구 윌리엄)', number:'', position:'MF', role:'총무'}
 ];
+/* 예전에 시드로 박혀 있던 임시 등번호 — 마이그레이션 때 비운다 */
+var TEMP_MEMBER_NUMBERS = [14, 15, 16, 17];
 var EXEC_BAR_ITEMS = [
   ['회장', '김현진(톰)'],
   ['명예회장', '이동욱(유케이)'],
@@ -760,6 +773,7 @@ function teamPhotoMemory(){
     place: TEAM_PHOTO_PLACE,
     desc: TEAM_PHOTO_DESC,
     uploader: TEAM_UPLOADER,
+    uploadedBy: TEAM_UPLOADER,
     memberIds: [],
     guestNames: '',
     baseCount: TEAM_PHOTO_BASE_COUNT,
@@ -817,6 +831,7 @@ function normalizeLoaded(d){
   // 실제 멤버 4명만 유지 (샘플·옛 샘플 멤버는 싹 제거)
   d.members = d.members.filter(function(m){ return m && !isSampleMember(m); });
   ensureRealMembers(d);
+  cleanTempNumbers(d);
   // 예정된 '다음 모임'만 유지 (지난 샘플 모임·기록은 제거)
   d.meetings = d.meetings.filter(function(m){ return m && !m.sample && m.status === 'upcoming'; });
   d.meetings.forEach(function(m){
@@ -828,12 +843,14 @@ function normalizeLoaded(d){
   d.photos.forEach(function(p){
     if(!Array.isArray(p.memberIds)) p.memberIds = [];
     if(typeof p.guestNames !== 'string') p.guestNames = '';
+    if(!p.uploadedBy && p.uploader) p.uploadedBy = p.uploader;
   });
   var tp = d.photos.find(function(p){ return p.id === 'ph-team-01'; });
   if(!tp){ tp = teamPhotoMemory(); d.photos.push(tp); }
   tp.asset = true;
   if(!tp.src) tp.src = TEAM_PHOTO;
   if(!tp.desc) tp.desc = TEAM_PHOTO_DESC;
+  if(tp.place === TEAM_PHOTO_PLACE_OLD) tp.place = '';
   if(!tp.place) tp.place = TEAM_PHOTO_PLACE;
   if(!tp.date) tp.date = TEAM_PHOTO_DATE;
   if(!tp.uploader) tp.uploader = TEAM_UPLOADER;
@@ -870,7 +887,15 @@ function loadState(){
   if(raw){
     try{
       var data = JSON.parse(raw);
-      if(data && data.v === STATE_VERSION){ var ok = normalizeLoaded(data); if(ok) return ok; }
+      if(data && data.v === STATE_VERSION){
+        var beforeData = JSON.stringify(data);
+        var ok = normalizeLoaded(data);
+        if(ok){
+          /* 임시 등번호·임시 장소 비우기 같은 마이그레이션 결과를 이 기기에도 바로 반영 */
+          if(JSON.stringify(ok) !== beforeData){ try{ localStorage.setItem(KEY, JSON.stringify(ok)); }catch(e){} }
+          return ok;
+        }
+      }
     }catch(e){}
   }
   var olds = [OLD_KEY_V4, OLD_KEY_V3, OLD_KEY_V2];
@@ -933,7 +958,8 @@ var ui = {
   lb:null,           // {ids:[], idx}
   popPhoto:null,
   afterLogin:null,
-  authMode:'signup'  // signup(처음 왔어요) | login(기존 멤버)
+  authMode:'signup',  // signup(처음 왔어요) | login(기존 멤버)
+  year: String(new Date().getFullYear())  // 멤버 탭 연간 참석률 기준 연도 ('all' = 전체 기간)
 };
 
 /* ============================================================
@@ -1164,7 +1190,8 @@ var Sync = {
   db: null,
   photoSrc: {},
   pushTimer: null,
-  initialPushed: false
+  initialPushed: false,
+  cleaning: false
 };
 function syncStatusInfo(){
   if(Sync.status === 'live') return {cls:'live', label:'실시간 동기화 중', sub:'팀원이 올린 사진·참석이 바로 보여요.'};
@@ -1261,6 +1288,11 @@ function applyRemoteMain(d){
   };
   var norm = normalizeLoaded(st);
   if(norm) st = norm;
+  var rawMems = (Array.isArray(d.members) ? d.members : []).map(function(m){ return m ? [m.id, m.number == null ? '' : m.number] : null; });
+  var rawTp = (Array.isArray(d.photos) ? d.photos : []).filter(function(p){ return p && p.id === 'ph-team-01'; }).map(function(p){ return [p.id, p.place || '']; });
+  var cleanTp = st.photos.filter(function(p){ return p && p.id === 'ph-team-01'; }).map(function(p){ return [p.id, p.place || '']; });
+  var remoteMemberSig = JSON.stringify([rawMems, rawTp]);
+  var cleanMemberSig = JSON.stringify([st.members.map(function(m){ return [m.id, m.number == null ? '' : m.number]; }), cleanTp]);
   var localSrc = {};
   state.photos.forEach(function(p){ if(p.src) localSrc[p.id] = p.src; });
   st.photos.forEach(function(p){
@@ -1277,6 +1309,11 @@ function applyRemoteMain(d){
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
   renderAll();
   updateSyncUi();
+  /* 공유 문서에 임시 등번호·임시 장소가 남아 있으면 정리된 실제 데이터로 한 번 덮어 쓴다 (가짜 데이터를 쓰는 것이 아님) */
+  if(remoteMemberSig !== cleanMemberSig && Sync.status === 'live' && !Sync.cleaning){
+    Sync.cleaning = true;
+    setTimeout(function(){ Sync.cleaning = false; pushMain(); }, 500);
+  }
 }
 function applyRemotePhotos(map){
   Sync.photoSrc = map || {};
@@ -1298,7 +1335,7 @@ function buildMainPayload(){
     members: state.members,
     meetings: state.meetings,
     photos: state.photos.map(function(p){
-      var o = {id:p.id, date:p.date||'', place:p.place||'', desc:p.desc||'', uploader:p.uploader||'',
+      var o = {id:p.id, date:p.date||'', place:p.place||'', desc:p.desc||'', uploader:p.uploader||'', uploadedBy:p.uploadedBy||p.uploader||'',
         memberIds:p.memberIds||[], guestNames:p.guestNames||'', baseCount:p.baseCount||0, createdAt:p.createdAt||''};
       if(p.sample) o.sample = true;
       if(p.asset){ o.asset = true; if(p.src) o.src = p.src; }
@@ -1339,13 +1376,62 @@ function upcomingMeeting(){
 function memberById(id){
   return state.members.find(function(m){ return m.id === id; }) || null;
 }
+/* 등번호가 직접 입력된 멤버만 숫자를 보여 주고, 아니면 이름 첫 글자를 아바타로 쓴다 */
+function hasMemberNumber(m){
+  if(!m) return false;
+  if(m.number === '' || m.number === null || m.number === undefined) return false;
+  return !isNaN(Number(m.number));
+}
+function memberInitial(name){
+  var s = String(name || '').trim();
+  return s ? s.slice(0, 1) : '?';
+}
+function memberAvatar(m){
+  return hasMemberNumber(m) ? String(m.number) : memberInitial(m && m.name);
+}
+function currentYear(){ return new Date().getFullYear(); }
+/* 연도 선택 바에 보여 줄 연도들: 사진 날짜에 있는 연도 + 올해 (최신순) */
+function availableYears(){
+  var set = {};
+  set[currentYear()] = true;
+  (state.photos || []).forEach(function(p){
+    var m = /^(\d{4})/.exec(String((p && p.date) || ''));
+    if(m) set[Number(m[1])] = true;
+  });
+  return Object.keys(set).map(Number).sort(function(a, b){ return b - a; });
+}
+/* 예전 시드에 붙어 있던 임시 등번호(14·15·16·17)는 실제 등번호가 아니므로 비운다.
+   실제 멤버 4명에게 붙어 있던 값만 — 직접 입력한 다른 멤버·데이터는 그대로 보존 */
+function isSeededMember(m){
+  if(!m) return false;
+  for(var i = 0; i < REAL_MEMBERS.length; i++){
+    if(REAL_MEMBERS[i].id === m.id || sameName(REAL_MEMBERS[i].name, m.name)) return true;
+  }
+  return false;
+}
+function cleanTempNumbers(d){
+  if(!d || !Array.isArray(d.members)) return false;
+  var changed = false;
+  d.members.forEach(function(m){
+    if(!m) return;
+    if(m.number === undefined || m.number === null){ m.number = ''; changed = true; return; }
+    if(isSeededMember(m) && String(m.number).trim() !== '' && TEMP_MEMBER_NUMBERS.indexOf(Number(m.number)) !== -1){
+      m.number = '';
+      changed = true;
+    }
+  });
+  return changed;
+}
 /* 출석 기록 = 추억 피드의 '함께한 사람(참석자)' memberIds.
-   같은 날짜에 추억이 여러 개면 한 번 모인 날로 합쳐서 계산한다. */
-function attendanceSessions(){
+   같은 날짜에 추억이 여러 개면 한 번 모인 날로 합쳐서 계산한다.
+   year 를 넘기면 그 해 날짜만 골라 계산한다. ('all' 또는 생략 = 전체 기간) */
+function attendanceSessions(year){
+  var y = (year === undefined || year === null || year === 'all') ? '' : String(year);
   var byDate = {};
   (state.photos || []).forEach(function(p){
     if(!p || !Array.isArray(p.memberIds) || !p.memberIds.length) return;
     var d = p.date || '';
+    if(y && d.slice(0, 4) !== y) return;
     if(!byDate[d]) byDate[d] = {date:d, place:p.place||'', members:[]};
     if(!byDate[d].place && p.place) byDate[d].place = p.place;
     p.memberIds.forEach(function(id){
@@ -1355,8 +1441,9 @@ function attendanceSessions(){
   return Object.keys(byDate).map(function(k){ return byDate[k]; })
     .sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
 }
-function computeStats(){
-  var past = attendanceSessions();
+function computeStats(year){
+  var y = (year === undefined || year === null) ? 'all' : year;
+  var past = attendanceSessions(y);
   var total = past.length;
   var rows = state.members.map(function(mem){
     var count = 0;
@@ -1373,7 +1460,7 @@ function computeStats(){
     };
   });
   var avg = rows.length ? Math.round(rows.reduce(function(s,r){ return s+r.rate; }, 0) / rows.length) : 0;
-  return {rows: rows, past: past, total: total, avg: avg};
+  return {rows: rows, past: past, total: total, avg: avg, year: y};
 }
 
 /* ---------- 앨범 사진 헬퍼 ---------- */
@@ -1385,31 +1472,6 @@ function sortedPhotos(){
     return a.id < b.id ? 1 : -1;
   });
 }
-function splitNames(s){
-  return String(s||'').split(/[,\u3001\/\n]+/).map(function(t){ return t.trim(); }).filter(Boolean);
-}
-function photoPeople(p){
-  var memberNames = (p.memberIds||[]).map(function(id){ var m = memberById(id); return m ? m.name : null; }).filter(Boolean);
-  var guests = splitNames(p.guestNames);
-  var names = memberNames.concat(guests);
-  var count = Math.max(p.baseCount || 0, names.length);
-  return {names: names, count: count};
-}
-function peopleShort(p){ return '함께 ' + photoPeople(p).count + '명'; }
-function peopleDetail(p){
-  var pp = photoPeople(p);
-  if(!pp.names.length) return '함께한 사람 · ' + pp.count + '명';
-  if(pp.names.length >= pp.count) return '함께한 사람 · ' + pp.names.join(', ');
-  return '함께한 사람 · ' + pp.names.join(', ') + ' 외 ' + (pp.count - pp.names.length) + '명';
-}
-function photoMetaParts(p){
-  var f = fmt(p.date);
-  var parts = [f.dot + ' (' + f.wd + ')'];
-  if(p.place) parts.push(p.place);
-  parts.push(peopleShort(p));
-  return parts;
-}
-
 /* ---------- 참석(RSVP) — 로그인한 이름 기준 ---------- */
 function isGoing(up, name){
   if(!up || !name) return false;
@@ -1458,7 +1520,8 @@ function refreshDatalist(){
    홈 렌더
 ============================================================ */
 function renderHome(){
-  var st = computeStats();
+  var cy = currentYear();
+  var st = computeStats(cy);
   var up = upcomingMeeting();
   var today = new Date();
   var todayStr = (today.getMonth()+1)+'.'+today.getDate()+' '+WEEK[today.getDay()];
@@ -1479,7 +1542,7 @@ function renderHome(){
     var shownIds = otherIds.slice(0, amGoing ? 3 : 4);
     var goingCount = rsvp.length + rsvpGuests.length;
     var avs = shownIds.map(memberById).filter(Boolean)
-      .map(function(mm){ return "<span class='av'>"+esc(mm.number)+"</span>"; }).join('');
+      .map(function(mm){ return "<span class='av'>"+esc(memberAvatar(mm))+"</span>"; }).join('');
     if(amGoing) avs += "<span class='av me'>나</span>";
     var extra = goingCount - shownIds.length - (amGoing ? 1 : 0);
     if(extra > 0) avs += "<span class='av more'>+"+extra+"</span>";
@@ -1503,11 +1566,10 @@ function renderHome(){
 
   function homePhoto(p){
     var f = fmt(p.date);
-    var pp = photoPeople(p);
     return "<button class='home-photo' data-action='open-photo' data-id='"+p.id+"' data-list='all' aria-label='"+esc(p.desc)+" 크게 보기'>"
       + "<img src='"+esc(photoSrc(p))+"' alt='"+esc(p.desc)+"' draggable='false'>"
       + "<span class='hp-cap'><span class='hp-desc'>"+esc(p.desc)+"</span>"
-      + "<span class='hp-meta'>"+f.dot+" ("+f.wd+") <i>·</i> "+esc(p.place||'')+" <i>·</i> 함께 "+pp.count+"명</span></span></button>";
+      + "<span class='hp-meta'>"+f.dot+" ("+f.wd+")</span></span></button>";
   }
 
   var photoSec = '';
@@ -1531,8 +1593,8 @@ function renderHome(){
 
   var statNum = st.total ? (st.avg + "<small>%</small>") : "–";
   var statSub = st.total
-    ? "함께한 날 " + st.total + "번 기준 · 멤버 " + st.rows.length + "명"
-    : "참석자를 적으면 출석률이 쌓여요";
+    ? cy + "년 · 총 " + st.total + "회 모임 · 멤버 " + st.rows.length + "명"
+    : cy + "년 · 아직 참석 기록이 없어요";
 
   $('#tab-home').innerHTML = ""
     + "<header class='brand'><img class='crest' src='assets/crest.png?v=2' alt='FC Siren 엠블럼'>"
@@ -1549,21 +1611,17 @@ function renderHome(){
 }
 
 /* ============================================================
-   추억 렌더 — 사진 + 설명 + 날짜·장소·함께한 사람 + 올린 사람, 최신순 단일 피드
+   추억 렌더 — 사진 + 멘트만, 작고 조용한 날짜 + 수정 버튼 (최신순 단일 피드)
 ============================================================ */
 function memoryCardHtml(p){
-  var metaHtml = photoMetaParts(p).map(esc).join("<span class='sep'></span>");
-  var upInit = String(p.uploader||'?').trim().slice(0,1);
-  var pp = photoPeople(p);
+  var f = fmt(p.date);
   return "<article class='photo-card"+(ui.popPhoto===p.id?' pop':'')+"' data-photo='"+p.id+"'>"
     + "<button class='pc-img' data-action='open-photo' data-id='"+p.id+"' data-list='all' aria-label='"+esc(p.desc)+" 크게 보기'>"
     + "<img src='"+esc(photoSrc(p))+"' alt='"+esc(p.desc)+"' draggable='false'></button>"
     + "<div class='pc-body'>"
     + "<p class='pc-desc'>"+esc(p.desc)+"</p>"
-    + "<div class='pc-meta'>"+metaHtml+"</div>"
-    + (pp.names.length ? "<p class='pc-people'>"+esc(peopleDetail(p))+"</p>" : "")
     + "<div class='pc-foot'>"
-    + "<div class='pc-up'><span class='up-av'>"+esc(upInit)+"</span><span class='up-txt'>올린 사람 <b>"+esc(p.uploader)+"</b></span></div>"
+    + "<span class='pc-date'>"+f.dot+" ("+f.wd+")</span>"
     + "<button class='edit-btn' data-action='edit-photo' data-id='"+p.id+"'>"+ICO.pencil+"수정</button>"
     + "</div></div></article>";
 }
@@ -1589,22 +1647,32 @@ function renderMemories(){
 /* ============================================================
    멤버 렌더 — 실제 멤버만, 출석률은 추억의 '함께한 사람'에서 자동 계산
 ============================================================ */
-function realMemberOrder(name){
-  for(var i=0;i<REAL_MEMBERS.length;i++){ if(sameName(REAL_MEMBERS[i].name, name)) return i; }
-  return 99;
-}
 function renderMembers(){
-  var st = computeStats();
+  var years = availableYears();
+  if(ui.year !== 'all' && years.indexOf(Number(ui.year)) === -1) ui.year = String(currentYear());
+  var yLabel = ui.year === 'all' ? '전체 기간' : (ui.year + '년');
+  var yHist = ui.year === 'all' ? '전체' : (ui.year + '년');
+  var st = computeStats(ui.year);
   var rows = st.rows.slice();
   if(ui.sort === 'rate'){
+    /* 출석률순 — 동률(기록이 없을 때 포함)은 한국어 가나다순 */
     rows.sort(function(a,b){
       return b.rate - a.rate || b.count - a.count
-        || realMemberOrder(a.name) - realMemberOrder(b.name)
         || a.name.localeCompare(b.name,'ko');
     });
   } else {
+    /* 이름순 — 가나다순 */
     rows.sort(function(a,b){ return a.name.localeCompare(b.name,'ko'); });
   }
+  var yearBtns = "<button type='button' class='year-pill"+(ui.year==='all'?' on':'')+"' data-action='year' data-year='all' role='tab' aria-selected='"+(ui.year==='all'?'true':'false')+"'>전체</button>"
+    + years.map(function(y){
+        var ys = String(y), on = ui.year === ys;
+        return "<button type='button' class='year-pill"+(on?' on':'')+"' data-action='year' data-year='"+ys+"' role='tab' aria-selected='"+(on?'true':'false')+"'>"+ys+"</button>";
+      }).join('');
+  var yearSum = st.total
+    ? yLabel + " · 총 " + st.total + "회 모임 · 평균 참석률 <b>" + st.avg + "%</b>"
+    : yLabel + " · 아직 참석 기록이 없어요";
+  var emptyMsg = (ui.year === 'all' ? '' : esc(ui.year) + '년에는 ') + "아직 출석을 적은 추억이 없어요. 추억의 <b>함께한 사람</b>에서 이 멤버를 고르면 여기에 쌓여요.";
   var cards = rows.map(function(r, i){
     var isOpen = ui.expandedMem === r.id;
     var full = r.total > 0 && r.rate === 100;
@@ -1614,25 +1682,28 @@ function renderMembers(){
           return "<div class='hist "+(h.attended?'ok':'no')+"'><span class='h-date'>"+f.dot+"</span>"
             + "<span class='h-mark'>"+(h.attended?'✓':'–')+"</span><span class='h-place'>"+f.wd+" · "+esc(h.place)+"</span></div>";
         }).join('')
-      : "<p class='mem-empty'>아직 출석을 적은 추억이 없어요. 추억의 <b>함께한 사람</b>에서 이 멤버를 고르면 여기에 쌓여요.</p>";
+      : "<p class='mem-empty'>"+emptyMsg+"</p>";
     var detail = "<div class='mem-detail' id='mdet-"+r.id+"'"+(isOpen?"":" hidden")+">"
+      + "<div class='hist-head'><span>"+esc(yHist)+" 참석 기록</span><b>"+(r.total ? (r.count+" / "+r.total+"회") : "기록 전")+"</b></div>"
       + detailBody
       + "</div>";
     return "<article class='mem-card"+(full?' full':'')+((ui.sort==='name'||!st.total)?' hide-rank':'')+(isOpen?' open':'')+"'>"
       + "<div class='mem-main' role='button' tabindex='0' data-action='toggle-mem' data-m='"+r.id+"' aria-expanded='"+(isOpen?'true':'false')+"'>"
       + "<span class='rank"+(i<3?' top':'')+"'>"+(i+1)+"</span>"
-      + "<div class='jersey'>"+esc(r.number)+"</div>"
+      + "<div class='jersey"+(hasMemberNumber(r)?'':' init')+"'>"+esc(memberAvatar(r))+"</div>"
       + "<div class='mem-info'><div class='mem-name'>"+esc(r.name)+(r.role?"<span class='badge-role'>"+esc(r.role)+"</span>":"")+(full?"<span class='badge-gold'>개근</span>":"")+"</div>"
-      + "<div class='mem-sub'>"+esc(POS[r.position]||r.position)+" · "+r.count+"/"+r.total+"경기</div></div>"
-      + "<div class='mem-rate'><strong"+(r.total?"":" class='none'")+">"+(r.total ? (r.rate+"%") : "–")+"</strong><span>"+(r.total ? (r.count+"회 참석") : "기록 전")+"</span></div>"
+      + "<div class='mem-sub'>"+esc(POS[r.position]||r.position)+"</div></div>"
+      + "<div class='mem-rate'><strong"+(r.total?"":" class='none'")+">"+(r.total ? (r.rate+"%") : "–")+"</strong><span>"+(r.total ? ("참석 "+r.count+" / "+r.total+"회") : "기록 전")+"</span></div>"
       + "</div>"
       + "<div class='bar'><i style='width:"+r.rate+"%'></i></div>"
       + detail + "</article>";
   }).join('');
 
   $('#tab-members').innerHTML = ""
-    + "<header class='page-head'><div><h1>멤버</h1><p class='page-sub'>함께 뛰는 "+st.rows.length+"명"+(st.total ? (" · 함께한 날 "+st.total+"번 기준") : "")+"</p></div>"
+    + "<header class='page-head'><div><h1>멤버</h1><p class='page-sub'>함께 뛰는 "+st.rows.length+"명</p></div>"
     + "<button class='add-btn ghost' data-action='open-mem'>"+ICO.plus+"멤버 추가</button></header>"
+    + "<div class='year-bar' role='tablist' aria-label='연도 선택'>"+yearBtns+"</div>"
+    + "<p class='year-sum' id='yearSum'>"+yearSum+"</p>"
     + "<div class='seg' role='tablist' aria-label='정렬'>"
     + "<button class='"+(ui.sort==='rate'?'on':'')+"' data-action='sort' data-sort='rate' role='tab' aria-selected='"+(ui.sort==='rate')+"'>출석률순</button>"
     + "<button class='"+(ui.sort==='name'?'on':'')+"' data-action='sort' data-sort='name' role='tab' aria-selected='"+(ui.sort==='name')+"'>이름순</button>"
@@ -1660,7 +1731,7 @@ function renderSettings(){
   var html = '';
   if(who){
     html += "<div class='me-card'><div class='me-av'>"+esc(who.trim().slice(0,1))+"</div>"
-      + "<div class='me-txt'><strong>"+esc(who)+" 님</strong><span>"+(linked ? ('멤버 · '+esc(linked.number)+'번 '+esc(linked.name)) : '팀원으로 로그인됨')+"</span></div>"
+      + "<div class='me-txt'><strong>"+esc(who)+" 님</strong><span>"+(linked ? ('멤버 · '+(hasMemberNumber(linked) ? esc(linked.number)+'번 ' : '')+esc(linked.name)) : '팀원으로 로그인됨')+"</span></div>"
       + "<button class='link-btn' data-action='logout'>로그아웃</button></div>";
   } else {
     html += "<div class='me-card'><div class='me-av off'>"+ICO.user+"</div>"
@@ -1796,20 +1867,8 @@ function deleteUpcoming(){
 /* ============================================================
    사진 올리기 / 수정 시트
 ============================================================ */
-function setUploaderAuto(name, auto){
-  var inp = $('#pUploader');
-  var box = $('#pUploaderAuto');
-  if(!inp || !box) return;
-  inp.hidden = !!auto;
-  box.hidden = !auto;
-  if(auto){
-    box.innerHTML = "<span class='auto-ic'>✓</span><span>자동 입력됨 · <b>" + esc(name) + "</b></span>";
-  } else {
-    box.innerHTML = '';
-  }
-}
 function openPhotoSheet(mode, photoId){
-  ui.photoDraft = {mode: mode, editId: photoId || null, photos: [], memberIds: new Set(), baseCount: 0};
+  ui.photoDraft = {mode: mode, editId: photoId || null, photos: [], memberIds: new Set(), baseCount: 0, uploader: ''};
   var d = ui.photoDraft;
   if(mode === 'edit'){
     var p = state.photos.find(function(x){ return x.id === photoId; });
@@ -1817,24 +1876,18 @@ function openPhotoSheet(mode, photoId){
     d.photos = [p.src || ''];
     d.memberIds = new Set(p.memberIds || []);
     d.baseCount = p.baseCount || 0;
+    d.uploader = p.uploader || '';
     $('#pDesc').value = p.desc || '';
     $('#pDate').value = p.date || toISO(new Date());
-    $('#pPlace').value = p.place || '';
-    $('#pUploader').value = p.uploader || '';
-    setUploaderAuto('', false);
-    $('#pGuests').value = p.guestNames || '';
     $('#photoTitle').textContent = '추억 수정';
     $('#pSave').textContent = '수정 저장';
   } else {
     var loginName = myName();
     var selfMem = loginName ? memberByName(loginName) : null;
     if(selfMem) d.memberIds.add(selfMem.id);
+    d.uploader = loginName || '';
     $('#pDesc').value = '';
     $('#pDate').value = toISO(new Date());
-    $('#pPlace').value = '';
-    $('#pUploader').value = loginName;
-    setUploaderAuto(loginName, !!loginName);
-    $('#pGuests').value = '';
     $('#photoTitle').textContent = '추억 올리기';
     $('#pSave').textContent = '추억 올리기';
   }
@@ -1851,7 +1904,7 @@ function renderPhotoChips(){
   $('#pChips').innerHTML = state.members.map(function(m){
     var on = d.memberIds.has(m.id);
     return "<button type='button' class='chip"+(on?' on':'')+"' data-action='patt' data-id='"+m.id+"' aria-pressed='"+(on?'true':'false')+"'>"
-      + "<span class='c-num'>"+esc(m.number)+"</span><span class='c-name'>"+esc(m.name)+"</span>"
+      + "<span class='c-num"+(hasMemberNumber(m)?'':' init')+"'>"+esc(memberAvatar(m))+"</span><span class='c-name'>"+esc(m.name)+"</span>"
       + "<span class='c-ck'>"+ICO.check+"</span></button>";
   }).join('');
 }
@@ -1869,18 +1922,7 @@ function renderPhotoTiles(){
 function updateWithCount(){
   var d = ui.photoDraft;
   if(!d) return;
-  var guestCount = splitNames($('#pGuests').value).length;
-  var namesCount = d.memberIds.size + guestCount;
-  var total = Math.max(d.baseCount || 0, namesCount);
-  $('#pWithCount').textContent = total + '명';
-  var hint = $('#pHint');
-  if((d.baseCount||0) > 0 && namesCount === 0){
-    hint.textContent = '기본 ' + d.baseCount + '명으로 보여요. 위에서 멤버를 고르면 이름이 함께 표시돼요.';
-  } else if((d.baseCount||0) > namesCount && namesCount > 0){
-    hint.textContent = '이름 ' + namesCount + '명 · 화면에는 함께 ' + total + '명으로 보여요.';
-  } else {
-    hint.textContent = '';
-  }
+  $('#pWithCount').textContent = d.memberIds.size + '명';
 }
 
 function readFileAsDataURL(file){
@@ -1967,18 +2009,10 @@ function savePhoto(){
   if(!d) return;
   var date = $('#pDate').value;
   var desc = $('#pDesc').value.trim();
-  var place = $('#pPlace').value.trim();
-  var uploader = $('#pUploader').value.trim();
-  var guestRaw = $('#pGuests').value.trim();
-  var guestCount = splitNames(guestRaw).length;
-  var namesCount = d.memberIds.size + guestCount;
-  var total = Math.max(d.baseCount || 0, namesCount);
 
   if(!d.photos.length){ showErr('pErr', '사진을 한 장 이상 골라 주세요.'); return; }
-  if(!desc){ showErr('pErr', '사진 설명을 적어 주세요. 예) 경기 끝나고 첫 치맥!'); $('#pDesc').focus(); return; }
-  if(!date){ showErr('pErr', '촬영 날짜를 골라 주세요.'); $('#pDate').focus(); return; }
-  if(!uploader){ showErr('pErr', '올린 사람을 적어 주세요. 예: 안우상(구 윌리엄)'); $('#pUploader').focus(); return; }
-  if(total < 1){ showErr('pErr', '함께한 사람을 한 명 이상 골라 주세요. 위 칩을 누르거나 직접 입력해 주세요.'); return; }
+  if(!desc){ showErr('pErr', '멘트를 적어 주세요. 예) 경기 끝나고 첫 치맥!'); $('#pDesc').focus(); return; }
+  if(!date){ showErr('pErr', '날짜를 골라 주세요.'); $('#pDate').focus(); return; }
   hideErr('pErr');
 
   var memberIds = state.members.filter(function(m){ return d.memberIds.has(m.id); }).map(function(m){ return m.id; });
@@ -1986,20 +2020,22 @@ function savePhoto(){
   if(d.mode === 'edit'){
     var p = state.photos.find(function(x){ return x.id === d.editId; });
     if(!p) return;
-    var before = {src:p.src, date:p.date, place:p.place, desc:p.desc, uploader:p.uploader, memberIds:(p.memberIds||[]).slice(), guestNames:p.guestNames||''};
+    var before = {src:p.src, date:p.date, desc:p.desc, uploader:p.uploader, uploadedBy:p.uploadedBy, memberIds:(p.memberIds||[]).slice()};
     p.src = d.photos[0];
-    p.date = date; p.desc = desc; p.place = place; p.uploader = uploader;
-    p.memberIds = memberIds; p.guestNames = guestRaw;
+    p.date = date; p.desc = desc;
+    p.memberIds = memberIds;
+    if(!p.uploader) p.uploader = d.uploader || myName();
+    if(!p.uploadedBy) p.uploadedBy = p.uploader;
     var added = [];
     var nowEdit = Date.now();
     d.photos.slice(1).forEach(function(src, i){
-      var np = {id: uid('ph'), src: src, asset: false, date: date, place: place, desc: desc, uploader: uploader,
-        memberIds: memberIds.slice(), guestNames: guestRaw, baseCount: 0, createdAt: new Date(nowEdit + i + 1).toISOString()};
+      var np = {id: uid('ph'), src: src, asset: false, date: date, place: '', desc: desc, uploader: p.uploader, uploadedBy: p.uploadedBy,
+        memberIds: memberIds.slice(), guestNames: '', baseCount: 0, createdAt: new Date(nowEdit + i + 1).toISOString()};
       state.photos.push(np); added.push(np);
     });
     if(!saveState()){
-      p.src = before.src; p.date = before.date; p.place = before.place; p.desc = before.desc; p.uploader = before.uploader;
-      p.memberIds = before.memberIds; p.guestNames = before.guestNames;
+      p.src = before.src; p.date = before.date; p.desc = before.desc; p.uploader = before.uploader; p.uploadedBy = before.uploadedBy;
+      p.memberIds = before.memberIds;
       state.photos = state.photos.filter(function(x){ return added.indexOf(x) === -1; });
       return;
     }
@@ -2016,10 +2052,11 @@ function savePhoto(){
   }
 
   var now = Date.now();
+  var uploader = myName() || d.uploader || '';
   var addedNew = [];
   d.photos.forEach(function(src, i){
-    var np = {id: uid('ph'), src: src, asset: false, date: date, place: place, desc: desc, uploader: uploader,
-      memberIds: memberIds.slice(), guestNames: guestRaw, baseCount: 0, createdAt: new Date(now + i).toISOString()};
+    var np = {id: uid('ph'), src: src, asset: false, date: date, place: '', desc: desc, uploader: uploader, uploadedBy: uploader,
+      memberIds: memberIds.slice(), guestNames: '', baseCount: 0, createdAt: new Date(now + i).toISOString()};
     state.photos.push(np); addedNew.push(np);
   });
   if(!saveState()){
@@ -2058,15 +2095,10 @@ function saveMember(){
   var pos = ui.memDraft ? ui.memDraft.pos : 'MF';
   if(!name){ showErr('mErr', '이름을 입력해 주세요.'); $('#mName').focus(); return; }
   if(state.members.some(function(m){ return m.name === name; })){ showErr('mErr', '이미 같은 이름의 멤버가 있어요.'); return; }
-  var number;
+  var number = '';
   if(numRaw !== ''){
     number = Math.round(Number(numRaw));
     if(!(number >= 1 && number <= 99)){ showErr('mErr', '등번호는 1~99 사이로 넣어 주세요.'); return; }
-  } else {
-    var used = {};
-    state.members.forEach(function(m){ used[m.number] = true; });
-    number = 1;
-    while(used[number] && number < 100) number++;
   }
   hideErr('mErr');
   state.members.push({id: uid('mem'), name: name, number: number, position: pos});
@@ -2107,9 +2139,6 @@ function renderLightbox(){
   var p = state.photos.find(function(x){ return x.id === id; });
   if(!p) return;
   var f = fmt(p.date), many = n > 1;
-  var meta = [f.full];
-  if(p.place) meta.push(p.place);
-  meta.push(peopleShort(p));
   $('#lightbox').innerHTML = ""
     + "<div class='lb-top'><button class='lb-close' data-action='lb-close' aria-label='닫기'>"+ICO.x+"</button>"
     + "<span class='lb-count'>"+(idx+1)+" / "+n+"</span></div>"
@@ -2120,9 +2149,7 @@ function renderLightbox(){
     + "</div>"
     + "<div class='lb-cap'>"
     + "<span class='lb-desc'>"+esc(p.desc)+"</span>"
-    + "<span class='lb-meta'>"+meta.map(esc).join(' · ')+"</span>"
-    + "<span class='lb-row'>"+esc(peopleDetail(p))+"</span>"
-    + "<span class='lb-row'>올린 사람 · <b>"+esc(p.uploader)+"</b></span>"
+    + "<span class='lb-meta'>"+esc(f.dot + ' (' + f.wd + ')')+"</span>"
     + "</div>";
 }
 
@@ -2221,6 +2248,10 @@ document.addEventListener('click', function(e){
       ui.sort = t.dataset.sort === 'name' ? 'name' : 'rate';
       renderMembers();
       break;
+    case 'year':
+      ui.year = t.dataset.year === 'all' ? 'all' : String(t.dataset.year || currentYear());
+      renderMembers();
+      break;
     case 'open-photo': {
       var photoId = t.dataset.id;
       var photo = state.photos.find(function(x){ return x.id === photoId; });
@@ -2241,9 +2272,7 @@ document.addEventListener('click', function(e){
   }
 });
 
-$('#pGuests').addEventListener('input', function(){ hideErr('pErr'); updateWithCount(); });
 $('#pDesc').addEventListener('input', function(){ hideErr('pErr'); });
-$('#pUploader').addEventListener('input', function(){ hideErr('pErr'); });
 $('#pDate').addEventListener('change', function(){ hideErr('pErr'); });
 $('#lName').addEventListener('input', function(){ hideErr('lErr'); updateAuthNameHint(); });
 $('#lPin').addEventListener('input', function(){ hideErr('lErr'); this.value = this.value.replace(/\D/g,'').slice(0,4); });
@@ -2287,6 +2316,8 @@ window.__fcSiren = {
   get session(){ return session; },
   get lastCompression(){ return lastCompression; },
   stats: computeStats,
+  years: availableYears,
+  currentYear: currentYear,
   sha256Hex: sha256Hex,
   isGoing: isGoing,
   sync: function(){ return {status: Sync.status, reason: Sync.reason, connected: !!Sync.db}; },
