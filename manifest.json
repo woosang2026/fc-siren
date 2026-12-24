@@ -1,7 +1,7 @@
 {
   "name": "FC Siren",
   "short_name": "FC Siren",
-  "description": "FC Siren 풋살 동호회 추억 다이어리 — 출석·사진·한줄 기록",
+  "description": "FC Siren 풋살 동호회 추억 다이어리 — 홈·추억·멤버",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
